@@ -1,7 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700&display=swap');
+/* 1. 改用 @font-face 從線上載入俐方體 11 號 */
+@font-face {
+  font-family: 'Cubic 11';
+  src: url('https://jsdelivr.net') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -10,11 +19,10 @@ body {
   justify-content: center;
   align-items: center;
   background-color: #ffd9eb;
-  background-image: radial-gradient(#ff9fc9 1.5px, transparent 1.5px);
+  background-image: radial-gradient(#ff9fc9 1.5px, transparent 1.5px); /* 保留你原本的背景設定 */
   background-size: 18px 18px;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Cubic 11', sans-serif; /* 2. 把原本的 'Nunito' 改成 'Cubic 11' */
   color: #a44c78;
-}
 .window {
   width: 100%;
   max-width: 430px;
