@@ -3,214 +3,418 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOVE.EXE - Welcome!</title>
+<title>LOVE.EXE - Welcome to our world!</title>
 <style>
 * {
     box-sizing: border-box;
 }
 body {
     margin: 0;
+    padding: 20px;
     background-color: #fff8ec;
     color: #79515b;
     font-family: "Courier New", monospace;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    font-size: 14px;
 }
-.browser {
-    width: 100%;
-    max-width: 680px;
+button {
+    font-family: inherit;
+}
+.container {
+    max-width: 950px;
+    margin: 25px auto;
     background: #f8d4df;
     border: 3px solid #b75d7c;
+    padding: 12px;
     box-shadow: 7px 7px 0 #e8a9bd;
 }
-.browser-top {
+/* HEADER */
+.header {
     background: #d96891;
     color: white;
-    padding: 12px;
-    font-weight: bold;
-    border-bottom: 3px solid #b75d7c;
-    display: flex;
-    justify-content: space-between;
-}
-.window-buttons {
-    letter-spacing: 5px;
-}
-.address {
-    background: #fff8ec;
-    margin: 12px;
-    padding: 9px;
-    border: 2px inset #d8a0b2;
-    font-size: 12px;
-    overflow-wrap: anywhere;
-}
-.content {
-    background: #fffaf4;
-    margin: 12px;
-    padding: 35px 20px;
-    border: 2px dashed #e5a0b7;
     text-align: center;
+    padding: 22px 10px;
+    border: 2px outset #ed9db7;
 }
-.small-title {
-    font-size: 12px;
-    letter-spacing: 3px;
+.header h1 {
+    font-size: clamp(35px, 8vw, 55px);
+    margin: 5px;
+    letter-spacing: 4px;
 }
-.logo {
-    color: #d96891;
-    font-size: clamp(35px, 9vw, 65px);
-    margin: 25px 0 10px;
-    text-shadow: 3px 3px #f5d0dc;
-}
-.subtitle {
-    font-size: 12px;
+.header p {
+    font-size: 11px;
     letter-spacing: 2px;
 }
-.divider {
+/* ADDRESS */
+.address {
+    background: #fffaf4;
+    border: 2px inset #d8a0b2;
+    padding: 9px;
+    margin: 12px 0;
+    font-size: 12px;
+}
+/* MAIN LAYOUT */
+.layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 12px;
+}
+/* SIDEBAR */
+.sidebar {
+    background: #fffaf4;
+    border: 2px dashed #d96891;
+    padding: 12px;
+    text-align: center;
+}
+.profile-box {
+    background: #f8d4df;
+    padding: 12px 5px;
+    border: 1px solid #d96891;
+    margin-bottom: 15px;
+}
+.profile-box h3 {
     color: #d96891;
-    margin: 25px 0;
-    letter-spacing: 5px;
+    margin: 5px;
 }
-.description {
-    font-size: 14px;
-    line-height: 2;
+.navigation button {
+    display: block;
+    width: 100%;
+    margin: 7px 0;
+    padding: 10px 5px;
+    background: #f8d4df;
+    color: #79515b;
+    border: 2px outset #e5a0b7;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
 }
-.enter-button {
-    display: inline-block;
-    margin: 25px 0;
-    padding: 13px 35px;
+.navigation button:hover,
+.navigation button.active {
     background: #d96891;
     color: white;
-    border: 3px outset #ee9bb7;
-    font-family: inherit;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: 0.2s;
+    border-style: inset;
 }
-.enter-button:hover {
-    background: #b94e78;
-    transform: translateY(-3px);
-}
-.footer {
+.sidebar-note {
+    margin-top: 18px;
+    padding: 10px 3px;
+    border-top: 1px dashed #d96891;
     font-size: 11px;
-    line-height: 2;
-    margin-top: 15px;
+    line-height: 1.8;
 }
-.star {
-    color: #d96891;
-    cursor: pointer;
+/* CONTENT */
+.main {
+    background: #fffaf4;
+    border: 2px dashed #d96891;
+    padding: 20px;
+    min-height: 430px;
 }
-.star:hover {
-    color: #a83261;
-}
-.hidden {
+.page {
     display: none;
+    animation: fade 0.4s ease;
 }
-#main-message {
-    animation: appear 0.8s ease;
+.page.active {
+    display: block;
 }
-@keyframes appear {
+@keyframes fade {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(8px);
     }
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
-@media (max-width: 480px) {
+.page-title {
+    color: #d96891;
+    border-bottom: 2px dashed #e5a0b7;
+    padding-bottom: 10px;
+    font-size: 22px;
+}
+.box {
+    background: #fce8ee;
+    border: 1px solid #e5a0b7;
+    padding: 15px;
+    margin: 15px 0;
+    line-height: 1.9;
+}
+.small-title {
+    color: #b94e78;
+    font-weight: bold;
+}
+.decoration {
+    text-align: center;
+    color: #d96891;
+    letter-spacing: 5px;
+    margin: 20px 0;
+}
+.link-button {
+    background: #d96891;
+    color: white;
+    padding: 9px 15px;
+    border: 2px outset #ed9db7;
+    cursor: pointer;
+    font-weight: bold;
+}
+.link-button:hover {
+    background: #b94e78;
+}
+.member {
+    border: 1px dashed #d96891;
+    padding: 12px;
+    margin: 10px 0;
+    background: #fff8ec;
+}
+.member-name {
+    color: #d96891;
+    font-weight: bold;
+}
+/* FOOTER */
+.footer {
+    background: #d96891;
+    color: white;
+    text-align: center;
+    margin-top: 12px;
+    padding: 12px;
+    font-size: 11px;
+    line-height: 2;
+}
+/* SECRET */
+.secret-star {
+    cursor: pointer;
+    color: #fff;
+}
+.secret-star:hover {
+    color: #ffe0ed;
+}
+/* MOBILE */
+@media(max-width: 600px) {
     body {
-        padding: 12px;
+        padding: 8px;
     }
-    .content {
-        padding: 30px 12px;
+    .container {
+        margin: 8px auto;
+        padding: 8px;
     }
-    .description {
-        font-size: 12px;
+    .layout {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        padding: 10px;
+    }
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5px;
+    }
+    .navigation button {
+        margin: 0;
+    }
+    .main {
+        padding: 14px;
+        min-height: 350px;
     }
 }
 </style>
 </head>
 <body>
-<div class="browser">
-<div class="browser-top">
-    <span>☆ LOVE.EXE - INTERNET ☆</span>
-    <span class="window-buttons">×</span>
-</div>
+<div class="container">
+<header class="header">
+    <h1>LOVE.EXE</h1>
+    <p>A LITTLE PLACE FOR LONELY HEARTS.</p>
+    <p>☆ EST. 1998 ☆</p>
+</header>
 <div class="address">
-    ADDRESS: http://love.exe/welcome
+    YOU ARE HERE: http://love.exe/home
 </div>
-<div class="content" id="welcome">
-    <div class="small-title">
-        ☆ WELCOME TO OUR LITTLE WORLD ☆
-    </div>
-    <h1 class="logo">LOVE.EXE</h1>
-    <div class="subtitle">
-        A LITTLE PLACE FOR LONELY HEARTS.
-    </div>
-    <div class="divider">
-        ── ＊ ── ☆ ── ＊ ──
-    </div>
-    <p class="description">
-        歡迎來到 LOVE.EXE。<br>
-        這裡或許能遇見一個特別的人。<br><br>
-        Are you ready to connect?
-    </p>
-    <button class="enter-button" onclick="enterSite()">
-        ☆ ENTER SITE ☆
-    </button>
-    <div class="footer">
-        EST. 1998<br>
-        BEST VIEWED WITH A HAPPY HEART.<br><br>
-        VISITORS:
-        <span id="visitor">000138</span>
-    </div>
+<div class="layout">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <div class="profile-box">
+            <div style="font-size:35px;">☆</div>
+            <h3>LOVE.EXE</h3>
+            <div style="font-size:11px;">
+                CONNECTION SYSTEM
+            </div>
+            <hr style="border:0;border-top:1px dashed #d96891;">
+            <div style="font-size:11px;">
+                STATUS: ONLINE
+            </div>
+        </div>
+        <div class="small-title">☆ NAVIGATION ☆</div>
+        <br>
+        <nav class="navigation">
+            <button class="active" onclick="showPage('home',this)">HOME</button>
+            <button onclick="showPage('about',this)">ABOUT</button>
+            <button onclick="showPage('rules',this)">RULES</button>
+            <button onclick="showPage('members',this)">MEMBERS</button>
+            <button onclick="showPage('board',this)">BOARD</button>
+        </nav>
+        <div class="sidebar-note">
+            ☆ WELCOME ☆<br><br>
+            A new connection<br>
+            may begin today.<br><br>
+            PLEASE ENJOY<br>
+            YOUR STAY!
+        </div>
+    </aside>
+    <!-- RIGHT CONTENT -->
+    <main class="main">
+        <!-- HOME -->
+        <section id="home" class="page active">
+            <h2 class="page-title">☆ HOME</h2>
+            <div class="decoration">
+                ── ＊ ── ☆ ── ＊ ──
+            </div>
+            <div class="box" style="text-align:center;">
+                <h2 style="color:#d96891;">
+                    WELCOME TO LOVE.EXE!
+                </h2>
+                歡迎來到 LOVE.EXE。<br>
+                一個為等待邂逅的人所存在的地方。<br><br>
+                也許你會在這裡遇見某個特別的人。
+            </div>
+            <h3 class="small-title">☆ LATEST NEWS</h3>
+            <div class="box">
+                <b>1998.XX.XX</b><br>
+                WELCOME! LOVE.EXE 正式開放。
+            </div>
+            <div class="box">
+                <b>NOTICE</b><br>
+                請在開始使用網站前閱讀 RULES。
+            </div>
+            <div class="decoration">
+                ✧ PLEASE ENJOY YOUR STAY ✧
+            </div>
+        </section>
+        <!-- ABOUT -->
+        <section id="about" class="page">
+            <h2 class="page-title">☆ ABOUT</h2>
+            <div class="box">
+                <h3 class="small-title">
+                    WHAT IS LOVE.EXE?
+                </h3>
+                LOVE.EXE 是一個存在於網路世界中的
+                神祕交流平台。<br><br>
+                沒有人知道它是由誰建立的，
+                也沒有人知道自己為什麼會收到邀請。<br><br>
+                唯一的共同點是——<br>
+                來到這裡的人，都已經單身許久。
+            </div>
+            <div class="box">
+                <h3 class="small-title">
+                    MAKE A CONNECTION
+                </h3>
+                你可以在這裡分享生活、發布近況，
+                或是在某個人的貼文下留下訊息。<br><br>
+                或許一段新的關係，
+                就會從一則留言開始。
+            </div>
+        </section>
+        <!-- RULES -->
+        <section id="rules" class="page">
+            <h2 class="page-title">☆ RULES</h2>
+            <div class="box">
+                <h3 class="small-title">
+                    PLEASE READ BEFORE JOINING.
+                </h3>
+                01. 請尊重所有參與者。<br><br>
+                02. 請遵守企劃的角色互動設定。<br><br>
+                03. 未經同意不得擅自使用他人角色資料。<br><br>
+                04. 請勿發布不適當或騷擾他人的內容。<br><br>
+                05. 請遵守管理員發布的相關公告。<br><br>
+                06. 享受交流的過程，請勿強迫任何關係發展。
+            </div>
+            <div class="decoration">
+                ☆ THANK YOU FOR YOUR COOPERATION ☆
+            </div>
+        </section>
+        <!-- MEMBERS -->
+        <section id="members" class="page">
+            <h2 class="page-title">☆ MEMBERS</h2>
+            <div class="box">
+                歡迎來到角色名冊。<br>
+                也許下一個吸引你注意的人就在這裡。
+            </div>
+            <div class="member">
+                <div class="member-name">
+                    NO.001 — SAMPLE USER
+                </div>
+                STATUS: SINGLE<br>
+                PROFILE: COMING SOON...
+            </div>
+            <div class="member">
+                <div class="member-name">
+                    NO.002 — SAMPLE USER
+                </div>
+                STATUS: SINGLE<br>
+                PROFILE: COMING SOON...
+            </div>
+            <div class="decoration">
+                MORE MEMBERS COMING SOON...
+            </div>
+        </section>
+        <!-- BOARD -->
+        <section id="board" class="page">
+            <h2 class="page-title">☆ MESSAGE BOARD</h2>
+            <div class="box">
+                歡迎來到公開留言板。<br>
+                在這裡，你可以分享日常、心情，
+                或是任何想讓別人知道的事情。
+            </div>
+            <div class="member">
+                <div class="member-name">
+                    NO.001 — strawberry_98
+                </div>
+                <hr style="border:0;border-top:1px dashed #e5a0b7;">
+                最近有點想認識新朋友。<br>
+                不知道有沒有人也有一樣的想法？
+            </div>
+            <div class="member">
+                <div class="member-name">
+                    NO.002 — milktea_00
+                </div>
+                <hr style="border:0;border-top:1px dashed #e5a0b7;">
+                今天的天氣很好。<br>
+                突然想找個人一起出去走走。
+            </div>
+            <div class="decoration">
+                ☆ END OF MESSAGE BOARD ☆
+            </div>
+        </section>
+    </main>
 </div>
-<div class="content hidden" id="main-message">
-    <div class="small-title">
-        ☆ CONNECTION ESTABLISHED ☆
-    </div>
-    <h1 class="logo">HELLO!</h1>
-    <div class="divider">
-        ── ＊ ── ☆ ── ＊ ──
-    </div>
-    <p class="description">
-        連線成功！<br>
-        歡迎來到 LOVE.EXE。<br><br>
-        這裡有一些尚未相遇的人。<br>
-        也許其中一個人，正在等你。
-    </p>
-    <button class="enter-button" onclick="secretMessage()">
-        ♡ CLICK ME ♡
-    </button>
-    <p class="footer">
-        CONNECTION ID: UNKNOWN<br>
-        STATUS: WAITING FOR LOVE...
-    </p>
-</div>
-<div class="footer" style="text-align:center; padding:10px;">
-    <span class="star" onclick="secretMessage()">☆</span>
-    COPYRIGHT © LOVE.EXE
-    <span class="star" onclick="secretMessage()">☆</span>
-</div>
+<footer class="footer">
+    YOU ARE VISITOR NO. 000138<br>
+    BEST VIEWED WITH A HAPPY HEART.<br>
+    COPYRIGHT © 1998-2026 LOVE.EXE<br><br>
+    <span class="secret-star" onclick="secret()">
+        ☆
+    </span>
+</footer>
 </div>
 <script>
-function enterSite() {
-    document.getElementById("welcome").classList.add("hidden");
-    document.getElementById("main-message").classList.remove("hidden");
+function showPage(page, button) {
+    document.querySelectorAll('.page').forEach(function(item) {
+        item.classList.remove('active');
+    });
+    document.getElementById(page).classList.add('active');
+    document.querySelectorAll('.navigation button').forEach(function(item) {
+        item.classList.remove('active');
+    });
+    button.classList.add('active');
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 }
-function secretMessage() {
+function secret() {
     const messages = [
-        "☆ 有人在網路的另一端看著你。",
-        "ERROR 404: SLEEP NOT FOUND.",
-        "今天也要記得吃飯！",
-        "UNKNOWN USER IS WATCHING...",
-        "恭喜！你發現了一個小秘密。",
-        "LOVE IS LOADING..."
+        "☆ 你發現了一個秘密！",
+        "UNKNOWN USER IS ONLINE...",
+        "ERROR 404: LOVE NOT FOUND.",
+        "有人正在另一端等待。",
+        "PLEASE DO NOT TELL ANYONE.",
+        "LOVE SYSTEM IS WATCHING."
     ];
     const random = Math.floor(Math.random() * messages.length);
     alert(messages[random]);
