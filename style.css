@@ -23,6 +23,7 @@ body {
   background-size: 18px 18px;
   font-family: 'Cubic 11', sans-serif; /* 2. 把原本的 'Nunito' 改成 'Cubic 11' */
   color: #a44c78;
+  
 .window {
   width: 100%;
   max-width: 430px;
@@ -54,7 +55,7 @@ body {
   margin-bottom: 25px;
   border: 1px dashed #e78bb8;
   border-radius: 20px;
-  font-family: 'Press Start 2P', cursive;
+  font-family: 'Cubic 11', cursive;
   font-size: 8px;
   color: #c45d91;
   background: #fff;
@@ -70,13 +71,13 @@ body {
 }
 h1 {
   margin: 0 0 12px;
-  font-family: 'Press Start 2P', cursive;
+  font-family: 'Cubic 11', cursive;
   font-size: 16px;
   line-height: 1.8;
   color: #d45b97;
 }
 h2 {
-  font-family: 'Press Start 2P', cursive;
+  font-family: 'Cubic 11', cursive;
   font-size: 12px;
   line-height: 1.8;
   color: #d45b97;
