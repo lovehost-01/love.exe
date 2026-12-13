@@ -1,111 +1,220 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LOVE.EXE ♥ LOVE PORTAL</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE.EXE - Welcome!</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background-color: #fff8ec;
+    color: #79515b;
+    font-family: "Courier New", monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.browser {
+    width: 100%;
+    max-width: 680px;
+    background: #f8d4df;
+    border: 3px solid #b75d7c;
+    box-shadow: 7px 7px 0 #e8a9bd;
+}
+.browser-top {
+    background: #d96891;
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    border-bottom: 3px solid #b75d7c;
+    display: flex;
+    justify-content: space-between;
+}
+.window-buttons {
+    letter-spacing: 5px;
+}
+.address {
+    background: #fff8ec;
+    margin: 12px;
+    padding: 9px;
+    border: 2px inset #d8a0b2;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.content {
+    background: #fffaf4;
+    margin: 12px;
+    padding: 35px 20px;
+    border: 2px dashed #e5a0b7;
+    text-align: center;
+}
+.small-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+.logo {
+    color: #d96891;
+    font-size: clamp(35px, 9vw, 65px);
+    margin: 25px 0 10px;
+    text-shadow: 3px 3px #f5d0dc;
+}
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+.divider {
+    color: #d96891;
+    margin: 25px 0;
+    letter-spacing: 5px;
+}
+.description {
+    font-size: 14px;
+    line-height: 2;
+}
+.enter-button {
+    display: inline-block;
+    margin: 25px 0;
+    padding: 13px 35px;
+    background: #d96891;
+    color: white;
+    border: 3px outset #ee9bb7;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+.enter-button:hover {
+    background: #b94e78;
+    transform: translateY(-3px);
+}
+.footer {
+    font-size: 11px;
+    line-height: 2;
+    margin-top: 15px;
+}
+.star {
+    color: #d96891;
+    cursor: pointer;
+}
+.star:hover {
+    color: #a83261;
+}
+.hidden {
+    display: none;
+}
+#main-message {
+    animation: appear 0.8s ease;
+}
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+    .content {
+        padding: 30px 12px;
+    }
+    .description {
+        font-size: 12px;
+    }
+}
+</style>
 </head>
 <body>
-  <div class="window">
-    <div class="window-header">
-      <span>♥ LOVE.EXE ♥</span>
-      <span>- □ X</span>
+<div class="browser">
+<div class="browser-top">
+    <span>☆ LOVE.EXE - INTERNET ☆</span>
+    <span class="window-buttons">_ □ ×</span>
+</div>
+<div class="address">
+    ADDRESS: http://love.exe/welcome
+</div>
+<div class="content" id="welcome">
+    <div class="small-title">
+        ☆ WELCOME TO OUR LITTLE WORLD ☆
     </div>
-    <div class="window-content">
-      <h1 id="pageTitle">WELCOME, LOVER!</h1>
-      <p class="subtitle" id="pageSubtitle">
-        A little place for love, letters and fate.
-      </p>
-      <div class="big-heart">♥</div>
-      <!-- HOME -->
-      <section id="homePage" class="page active">
-        <p class="welcome-text">
-          Welcome to our little world.<br>
-          Are you ready to fall in love?
-        </p>
-        <div class="menu">
-          <button onclick="openPage('world')">
-            ♡ WORLD SETTING
-          </button>
-          <button onclick="openPage('rules')">
-            ♡ PROJECT RULES
-          </button>
-          <button onclick="openPage('characters')">
-            ♡ CHARACTER LIST
-          </button>
-          <button onclick="openPage('events')">
-            ♡ EVENTS
-          </button>
-        </div>
-      </section>
-      <!-- WORLD SETTING -->
-      <section id="worldPage" class="page">
-        <h2>WORLD_SETTING.TXT</h2>
-        <div class="content-box">
-          <p>
-            Welcome to the world of LOVE.EXE.
-          </p>
-          <p>
-            Somewhere between fate and coincidence,
-            a new love story is waiting to begin.
-          </p>
-          <p>
-            The world setting will be revealed here.
-          </p>
-        </div>
-      </section>
-      <!-- PROJECT RULES -->
-      <section id="rulesPage" class="page">
-        <h2>PROJECT_RULES.TXT</h2>
-        <div class="content-box">
-          <p>♡ Please read the rules before joining.</p>
-          <p>♡ Respect every participant.</p>
-          <p>♡ Keep communication friendly.</p>
-          <p>♡ Have fun and enjoy your story!</p>
-          <p>
-            More project rules will be added here.
-          </p>
-        </div>
-      </section>
-      <!-- CHARACTER LIST -->
-      <section id="charactersPage" class="page">
-        <h2>CHARACTER_DATABASE</h2>
-        <div class="content-box">
-          <p>
-            No characters found...
-          </p>
-          <p>
-            Character information will appear here.
-          </p>
-        </div>
-      </section>
-      <!-- EVENTS -->
-      <section id="eventsPage" class="page">
-        <h2>EVENTS.EXE</h2>
-        <div class="content-box">
-          <p>
-            ♡ LOVE EVENTS ♡
-          </p>
-          <p>
-            Upcoming events will appear here.
-          </p>
-          <p>
-            Stay tuned for something special...
-          </p>
-        </div>
-      </section>
-      <p id="message">
-        ♥ Waiting for someone special... ♥
-      </p>
-      <button class="back-btn" onclick="openPage('home')">
-        ← BACK TO HOME
-      </button>
+    <h1 class="logo">LOVE.EXE</h1>
+    <div class="subtitle">
+        A LITTLE PLACE FOR LONELY HEARTS.
     </div>
-    <div class="window-footer">
-      MADE WITH LOVE ♥ LOVE.EXE
+    <div class="divider">
+        ── ＊ ── ☆ ── ＊ ──
     </div>
-  </div>
-  <script src="script.js"></script>
+    <p class="description">
+        歡迎來到 LOVE.EXE。<br>
+        這裡或許能遇見一個特別的人。<br><br>
+        Are you ready to connect?
+    </p>
+    <button class="enter-button" onclick="enterSite()">
+        ☆ ENTER SITE ☆
+    </button>
+    <div class="footer">
+        EST. 1998<br>
+        BEST VIEWED WITH A HAPPY HEART.<br><br>
+        VISITORS:
+        <span id="visitor">000138</span>
+    </div>
+</div>
+<div class="content hidden" id="main-message">
+    <div class="small-title">
+        ☆ CONNECTION ESTABLISHED ☆
+    </div>
+    <h1 class="logo">HELLO!</h1>
+    <div class="divider">
+        ── ＊ ── ☆ ── ＊ ──
+    </div>
+    <p class="description">
+        連線成功！<br>
+        歡迎來到 LOVE.EXE。<br><br>
+        這裡有一些尚未相遇的人。<br>
+        也許其中一個人，正在等你。
+    </p>
+    <button class="enter-button" onclick="secretMessage()">
+        ♡ CLICK ME ♡
+    </button>
+    <p class="footer">
+        CONNECTION ID: UNKNOWN<br>
+        STATUS: WAITING FOR LOVE...
+    </p>
+</div>
+<div class="footer" style="text-align:center; padding:10px;">
+    <span class="star" onclick="secretMessage()">☆</span>
+    COPYRIGHT © LOVE.EXE
+    <span class="star" onclick="secretMessage()">☆</span>
+</div>
+</div>
+<script>
+function enterSite() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("main-message").classList.remove("hidden");
+}
+function secretMessage() {
+    const messages = [
+        "☆ 有人在網路的另一端看著你。",
+        "ERROR 404: SLEEP NOT FOUND.",
+        "今天也要記得吃飯！",
+        "UNKNOWN USER IS WATCHING...",
+        "恭喜！你發現了一個小秘密。",
+        "LOVE IS LOADING..."
+    ];
+    const random = Math.floor(Math.random() * messages.length);
+    alert(messages[random]);
+}
+</script>
 </body>
 </html>
