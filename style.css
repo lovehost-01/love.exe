@@ -1,1 +1,177 @@
-
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700&display=swap');
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 25px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffd9eb;
+  background-image: radial-gradient(#ff9fc9 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  font-family: 'Nunito', sans-serif;
+  color: #a44c78;
+}
+.window {
+  width: 100%;
+  max-width: 430px;
+  background: #fff6fb;
+  border: 3px solid #e78bb8;
+  border-radius: 12px;
+  box-shadow:
+    6px 6px 0 #d77eaa,
+    0 0 20px #ffb8d9;
+  overflow: hidden;
+}
+.window-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 15px;
+  background: linear-gradient(90deg, #ff8fbe, #ffb8d8);
+  color: white;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+}
+.window-content {
+  padding: 30px 22px;
+  text-align: center;
+}
+.status {
+  display: inline-block;
+  padding: 8px 12px;
+  margin-bottom: 25px;
+  border: 1px dashed #e78bb8;
+  border-radius: 20px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  color: #c45d91;
+  background: #fff;
+}
+.online-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  background: #6de3a3;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #6de3a3;
+}
+h1 {
+  margin: 0 0 12px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #d45b97;
+}
+h2 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #d45b97;
+}
+.subtitle {
+  font-size: 13px;
+  margin-bottom: 25px;
+  color: #b77c9b;
+}
+.big-heart {
+  font-size: 65px;
+  color: #ff78b5;
+  margin: 20px 0;
+  animation: heartbeat 1.2s infinite;
+  text-shadow: 0 0 12px #ffb4d8;
+}
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+.welcome-text {
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+button {
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 9px;
+  border: 2px solid #e78bb8;
+  border-radius: 6px;
+  padding: 14px 12px;
+  background: #ffe1ef;
+  color: #bd568c;
+  transition: 0.2s;
+}
+button:hover {
+  background: #ffb6d7;
+  transform: translateY(-2px);
+}
+.menu button {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+.page {
+  display: none;
+}
+.page.active {
+  display: block;
+  animation: pageFade 0.3s ease;
+}
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.content-box {
+  padding: 20px;
+  background: #fff;
+  border: 2px dashed #e78bb8;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 2;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#message {
+  margin-top: 22px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #cf79a3;
+}
+.back-btn {
+  margin-top: 10px;
+  width: 100%;
+  background: #fff;
+  font-size: 9px;
+}
+.window-footer {
+  padding: 12px;
+  text-align: center;
+  background: #ffe1ef;
+  color: #d17da5;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+}
+@media (max-width: 380px) {
+  h1 {
+    font-size: 13px;
+  }
+  .window-content {
+    padding: 25px 16px;
+  }
+  button {
+    font-size: 8px;
+  }
+}
