@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOVE.EXE ♥ LOVE PORTAL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="window">
+    <div class="window-header">
+      <span>♥ LOVE.EXE ♥</span>
+      <span>_ □ X</span>
+    </div>
+    <div class="window-content">
+      <div class="status">
+        <span class="online-dot"></span>
+        LOVE SERVER ONLINE
+      </div>
+      <h1 id="pageTitle">WELCOME, LOVER!</h1>
+      <p class="subtitle" id="pageSubtitle">
+        A little place for love, letters and fate.
+      </p>
+      <div class="big-heart">♥</div>
+      <!-- HOME -->
+      <section id="homePage" class="page active">
+        <p class="welcome-text">
+          Welcome to our little world.<br>
+          Are you ready to fall in love?
+        </p>
+        <div class="menu">
+          <button onclick="openPage('world')">
+            ♡ WORLD SETTING
+          </button>
+          <button onclick="openPage('rules')">
+            ♡ PROJECT RULES
+          </button>
+          <button onclick="openPage('characters')">
+            ♡ CHARACTER LIST
+          </button>
+          <button onclick="openPage('events')">
+            ♡ EVENTS
+          </button>
+        </div>
+      </section>
+      <!-- WORLD SETTING -->
+      <section id="worldPage" class="page">
+        <h2>WORLD_SETTING.TXT</h2>
+        <div class="content-box">
+          <p>
+            Welcome to the world of LOVE.EXE.
+          </p>
+          <p>
+            Somewhere between fate and coincidence,
+            a new love story is waiting to begin.
+          </p>
+          <p>
+            The world setting will be revealed here.
+          </p>
+        </div>
+      </section>
+      <!-- PROJECT RULES -->
+      <section id="rulesPage" class="page">
+        <h2>PROJECT_RULES.TXT</h2>
+        <div class="content-box">
+          <p>♡ Please read the rules before joining.</p>
+          <p>♡ Respect every participant.</p>
+          <p>♡ Keep communication friendly.</p>
+          <p>♡ Have fun and enjoy your story!</p>
+          <p>
+            More project rules will be added here.
+          </p>
+        </div>
+      </section>
+      <!-- CHARACTER LIST -->
+      <section id="charactersPage" class="page">
+        <h2>CHARACTER_DATABASE</h2>
+        <div class="content-box">
+          <p>
+            No characters found...
+          </p>
+          <p>
+            Character information will appear here.
+          </p>
+        </div>
+      </section>
+      <!-- EVENTS -->
+      <section id="eventsPage" class="page">
+        <h2>EVENTS.EXE</h2>
+        <div class="content-box">
+          <p>
+            ♡ LOVE EVENTS ♡
+          </p>
+          <p>
+            Upcoming events will appear here.
+          </p>
+          <p>
+            Stay tuned for something special...
+          </p>
+        </div>
+      </section>
+      <p id="message">
+        ♥ Waiting for someone special... ♥
+      </p>
+      <button class="back-btn" onclick="openPage('home')">
+        ← BACK TO HOME
+      </button>
+    </div>
+    <div class="window-footer">
+      MADE WITH LOVE ♥ LOVE.EXE
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
