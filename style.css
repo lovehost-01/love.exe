@@ -175,3 +175,22 @@ button:hover {
     font-size: 8px;
   }
 }
+/* FIX: page layout */
+
+.page {
+
+  display: none !important;
+
+}
+
+.page.active {
+
+  display: block !important;
+
+}
+
+.window {
+
+  margin: 0 auto;
+
+}
