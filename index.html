@@ -7,35 +7,17 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="window">
-    <!-- WINDOW HEADER -->
-    <header class="window-header">
-      <div class="header-logo">
-        <span class="mini-heart">♥</span>
-        LOVE.EXE
-        <span class="mini-heart">♥</span>
-      </div>
-      <div class="window-controls">
-        <span>_</span>
-        <span>□</span>
-        <span>×</span>
-      </div>
-    </header>
-    <!-- WINDOW CONTENT -->
+  <div class="window">
+    <div class="window-header">
+      <span>♥ LOVE.EXE ♥</span>
+      <span>- □ X</span>
+    </div>
     <div class="window-content">
-      <div class="system-status">
-        <span class="status-dot"></span>
-        LOVE SERVER ONLINE
-        <span class="status-version">v.01</span>
-      </div>
       <h1 id="pageTitle">WELCOME, LOVER!</h1>
       <p class="subtitle" id="pageSubtitle">
         A little place for love, letters and fate.
       </p>
-      <!-- PIXEL HEART -->
-      <div class="heart-area">
-        <div class="pixel-heart" aria-label="Pixel heart"></div>
-      </div>
+      <div class="big-heart">♥</div>
       <!-- HOME -->
       <section id="homePage" class="page active">
         <p class="welcome-text">
@@ -44,24 +26,16 @@
         </p>
         <div class="menu">
           <button onclick="openPage('world')">
-            <span class="button-icon">♡</span>
-            WORLD SETTING
-            <span class="button-arrow">›</span>
+            ♡ WORLD SETTING
           </button>
           <button onclick="openPage('rules')">
-            <span class="button-icon">♡</span>
-            PROJECT RULES
-            <span class="button-arrow">›</span>
+            ♡ PROJECT RULES
           </button>
           <button onclick="openPage('characters')">
-            <span class="button-icon">♡</span>
-            CHARACTER LIST
-            <span class="button-arrow">›</span>
+            ♡ CHARACTER LIST
           </button>
           <button onclick="openPage('events')">
-            <span class="button-icon">♡</span>
-            EVENTS
-            <span class="button-arrow">›</span>
+            ♡ EVENTS
           </button>
         </div>
       </section>
@@ -69,12 +43,16 @@
       <section id="worldPage" class="page">
         <h2>WORLD_SETTING.TXT</h2>
         <div class="content-box">
-          <p>Welcome to the world of LOVE.EXE.</p>
+          <p>
+            Welcome to the world of LOVE.EXE.
+          </p>
           <p>
             Somewhere between fate and coincidence,
             a new love story is waiting to begin.
           </p>
-          <p>The world setting will be revealed here.</p>
+          <p>
+            The world setting will be revealed here.
+          </p>
         </div>
       </section>
       <!-- PROJECT RULES -->
@@ -85,44 +63,49 @@
           <p>♡ Respect every participant.</p>
           <p>♡ Keep communication friendly.</p>
           <p>♡ Have fun and enjoy your story!</p>
-          <p>More project rules will be added here.</p>
+          <p>
+            More project rules will be added here.
+          </p>
         </div>
       </section>
       <!-- CHARACTER LIST -->
       <section id="charactersPage" class="page">
         <h2>CHARACTER_DATABASE</h2>
         <div class="content-box">
-          <p>NO CHARACTERS FOUND...</p>
-          <p>Character information will appear here.</p>
+          <p>
+            No characters found...
+          </p>
+          <p>
+            Character information will appear here.
+          </p>
         </div>
       </section>
       <!-- EVENTS -->
       <section id="eventsPage" class="page">
         <h2>EVENTS.EXE</h2>
         <div class="content-box">
-          <p>♡ LOVE EVENTS ♡</p>
-          <p>Upcoming events will appear here.</p>
-          <p>Stay tuned for something special...</p>
+          <p>
+            ♡ LOVE EVENTS ♡
+          </p>
+          <p>
+            Upcoming events will appear here.
+          </p>
+          <p>
+            Stay tuned for something special...
+          </p>
         </div>
       </section>
-      <div class="bottom-message">
-        <span class="message-heart">♥</span>
-        <p id="message">Waiting for someone special...</p>
-        <span class="message-heart">♥</span>
-      </div>
+      <p id="message">
+        ♥ Waiting for someone special... ♥
+      </p>
       <button class="back-btn" onclick="openPage('home')">
         ← BACK TO HOME
       </button>
-      <div class="bottom-decoration">
-        <span>LOVE IS LOADING...</span>
-        <span>♡ 2026 LOVE.EXE ♡</span>
-      </div>
     </div>
-    <footer class="window-footer">
-      <span>♥ MADE WITH LOVE ♥</span>
-      <span>LOVE.EXE SYSTEM</span>
-    </footer>
-  </main>
+    <div class="window-footer">
+      MADE WITH LOVE ♥ LOVE.EXE
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
