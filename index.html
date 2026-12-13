@@ -16,6 +16,7 @@
     * {
       box-sizing: border-box;
     }
+/* ===== 整體背景與文字 ===== */
 body {
     margin: 0;
     background-color: #AFA3A8;
@@ -27,70 +28,76 @@ body {
     align-items: center;
     padding: 20px;
 }
+/* ===== 瀏覽器外框 ===== */
 .browser {
     width: 100%;
     max-width: 680px;
     background: #E3ADBF;
-border: 3px solid #413F43;
-box-shadow: 7px 7px 0 #886F78;
+    border: 3px solid #43454A;
+    box-shadow: 7px 7px 0 #886F78;
 }
+/* ===== 瀏覽器頂部標題列 ===== */
 .browser-top {
     background: #43454A;
-    color: #FBF3EE;
+    color: #E3ADBF;
     padding: 12px;
     font-weight: bold;
     border-bottom: 3px solid #43454A;
     display: flex;
     justify-content: space-between;
 }
+/* ===== 視窗按鈕 ===== */
 .window-buttons {
     letter-spacing: 5px;
 }
+/* ===== 網址列 ===== */
 .address {
-    background: #FBF3EE;
+    background: #DFCBD1;
     margin: 12px;
     padding: 9px;
     border: 2px inset #43454A;
     font-size: 12px;
     overflow-wrap: anywhere;
 }
+/* ===== 主要內容區 ===== */
 .content {
-    background: #F2E1E1;
+    background: #DFCBD1;
     margin: 12px;
     padding: 35px 20px;
-    border: 2px dashed #C37E8F;
+    border: 2px dashed #E3ADBF;
     text-align: center;
 }
+/* ===== 小標題 ===== */
 .small-title {
     font-size: 12px;
     letter-spacing: 3px;
 }
+/* ===== LOVE.EXE 主標題 ===== */
 .logo {
     color: #43454A;
     font-size: clamp(35px, 9vw, 65px);
     margin: 25px 0 10px;
-    text-shadow: 3px 3px #C99CAC;
+    text-shadow: 3px 3px #E3ADBF;
 }
+/* ===== 副標題 ===== */
 .subtitle {
     font-size: 12px;
     letter-spacing: 2px;
 }
+/* ===== 裝飾分隔線 ===== */
 .divider {
-    color: #d96891;
+    color: #E3ADBF;
     margin: 25px 0;
     letter-spacing: 5px;
 }
-.description {
-    font-size: 14px;
-    line-height: 2;
-}
+/* ===== 進入網站按鈕 ===== */
 .enter-button {
     display: inline-block;
     margin: 25px 0;
     padding: 13px 35px;
     background: #E3ADBF;
-    color: white;
-    border: 3px outset #ee9bb7;
+    color: #43454A;
+    border: 3px outset #886F78;
     font-family: inherit;
     font-weight: bold;
     font-size: 15px;
@@ -98,25 +105,32 @@ box-shadow: 7px 7px 0 #886F78;
     text-decoration: none;
     transition: 0.2s;
 }
+/* ===== 按鈕滑鼠移入效果 ===== */
 .enter-button:hover {
-    background: #b94e78;
+    background: #43454A;
+    color: #E3ADBF;
     transform: translateY(-3px);
 }
+/* ===== 頁尾文字 ===== */
 .footer {
     font-size: 11px;
     line-height: 2;
     margin-top: 15px;
 }
+/* ===== 星星裝飾 ===== */
 .star {
-    color: #d96891;
+    color: #E3ADBF;
     cursor: pointer;
 }
+/* ===== 星星滑鼠移入效果 ===== */
 .star:hover {
-    color: #a83261;
+    color: #43454A;
 }
+/* ===== 隱藏元素 ===== */
 .hidden {
     display: none;
 }
+/* ===== 主訊息出現動畫 ===== */
 #main-message {
     animation: appear 0.8s ease;
 }
