@@ -184,3 +184,34 @@ button:hover {
     font-size: 8px;
   }
 }
+  /* ===== LOVE.EXE 跳動愛心 ===== */
+
+.heart-beat {
+
+    display: inline-block;
+
+    color: #D98EAA;
+
+    font-size: 28px;
+
+    animation: heartPulse 1s ease-in-out infinite;
+
+}
+
+/* 愛心跳動動畫 */
+
+@keyframes heartPulse {
+
+    0%, 100% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.25);
+
+    }
+
+}
