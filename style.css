@@ -87,21 +87,6 @@ h2 {
   margin-bottom: 25px;
   color: #b77c9b;
 }
-.big-heart {
-  font-size: 65px;
-  color: #ff78b5;
-  margin: 20px 0;
-  animation: heartbeat 1.2s infinite;
-  text-shadow: 0 0 12px #ffb4d8;
-}
-@keyframes heartbeat {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.15);
-  }
-}
 .welcome-text {
   font-size: 14px;
   margin-bottom: 25px;
@@ -184,23 +169,33 @@ button:hover {
     font-size: 8px;
   }
 }
-  /* ===== LOVE.EXE 跳動愛心 ===== */
+ /* ===== LOVE.EXE 跳動愛心 ===== */
 
-.heart-beat {
+.heart-divider {
 
-    display: inline-block;
+    margin: 20px 0;
 
-    color: #D98EAA;
+    text-align: center;
 
-    font-size: 28px;
-
-    animation: heartPulse 1s ease-in-out infinite;
+    line-height: 1.5;
 
 }
 
-/* 愛心跳動動畫 */
+.pixel-heart {
 
-@keyframes heartPulse {
+    display: inline-block;
+
+    font-size: 48px;
+
+    color: #D98EAA;
+
+    animation: heartBeat 0.7s infinite;
+
+}
+
+/* 愛心明顯跳動 */
+
+@keyframes heartBeat {
 
     0%, 100% {
 
@@ -208,9 +203,21 @@ button:hover {
 
     }
 
-    50% {
+    25% {
 
         transform: scale(1.25);
+
+    }
+
+    50% {
+
+        transform: scale(0.95);
+
+    }
+
+    75% {
+
+        transform: scale(1.15);
 
     }
 
