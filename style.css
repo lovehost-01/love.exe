@@ -170,56 +170,42 @@ button:hover {
     font-size: 8px;
   }
 }
- /* ===== LOVE.EXE 跳動愛心 ===== */
+/* ===== LOVE.EXE 跳動愛心 ===== */
 
 .heart-divider {
-
-    margin: 20px 0;
-
+    margin: 25px 0;
     text-align: center;
-
     line-height: 1.5;
-
 }
 
 .pixel-heart {
-
     display: inline-block;
-
-    font-size: 48px;
-
+    font-size: 65px;
     color: #D98EAA;
-
-    animation: heartBeat 0.7s infinite;
-
+    transform-origin: center;
+    animation: heartBeat 0.8s infinite;
 }
 
-/* 愛心明顯跳動 */
+/* 明顯的心跳動畫 */
 
 @keyframes heartBeat {
-
-    0%, 100% {
-
+    0% {
         transform: scale(1);
-
     }
 
-    25% {
+    15% {
+        transform: scale(1.35);
+    }
 
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
         transform: scale(1.25);
-
     }
 
-    50% {
-
-        transform: scale(0.95);
-
+    70%, 100% {
+        transform: scale(1);
     }
-
-    75% {
-
-        transform: scale(1.15);
-
-    }
-
 }
