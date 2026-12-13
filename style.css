@@ -24,7 +24,6 @@ body {
   font-family: 'Cubic 11', sans-serif; /* 2. 把原本的 'Nunito' 改成 'Cubic 11' */
   color: #a44c78;
 }
-  
 .window {
   width: 100%;
   max-width: 430px;
