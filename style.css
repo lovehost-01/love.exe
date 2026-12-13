@@ -170,27 +170,31 @@ button:hover {
     font-size: 8px;
   }
 }
-/* ===== LOVE.EXE 大顆跳動愛心 ===== */
+/* ===== HELLO 愛心動畫 ===== */
 
 .big-heart {
 
-    display: inline-block;
+    text-align: center;
 
-    font-size: 65px !important;
-
-    color: #D98EAA;
+    margin: 25px 0;
 
     line-height: 1.5;
 
-    transform-origin: center;
+}
 
-    animation: loveHeartBeat 0.8s ease-in-out infinite !important;
+.pixel-heart {
+
+    display: inline-block;
+
+    font-size: 75px;
+
+    color: #D98EAA;
+
+    animation: lovePulse 0.8s ease-in-out infinite;
 
 }
 
-/* 愛心雙重心跳 */
-
-@keyframes loveHeartBeat {
+@keyframes lovePulse {
 
     0%, 100% {
 
@@ -212,7 +216,7 @@ button:hover {
 
     45% {
 
-        transform: scale(1.3);
+        transform: scale(1.25);
 
     }
 
