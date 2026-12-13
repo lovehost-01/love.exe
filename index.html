@@ -344,5 +344,58 @@ function secretMessage() {
     alert(messages[random]);
 }
 </script>
+<script>
+
+function lovePage(page) {
+
+    const menu = document.getElementById("love-menu");
+
+    const content = document.getElementById("love-content");
+
+    const title = document.getElementById("love-title");
+
+    const text = document.getElementById("love-text");
+
+    if (page === "home") {
+
+        menu.style.display = "block";
+
+        content.style.display = "none";
+
+        return;
+
+    }
+
+    menu.style.display = "none";
+
+    content.style.display = "block";
+
+    if (page === "world") {
+
+        title.innerHTML = "☆ 世界觀 ☆";
+
+        text.innerHTML = "世界觀內容可以放在這裡。";
+
+    }
+
+    if (page === "rules") {
+
+        title.innerHTML = "☆ 企劃須知 ☆";
+
+        text.innerHTML = "企劃須知內容可以放在這裡。";
+
+    }
+
+    if (page === "characters") {
+
+        title.innerHTML = "☆ 角色規範 ☆";
+
+        text.innerHTML = "角色規範內容可以放在這裡。";
+
+    }
+
+}
+
+</script>
 </body>
 </html>
