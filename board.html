@@ -1,1007 +1,746 @@
 <!DOCTYPE html>
-
 <html lang="zh-Hant">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>LOVE.EXE — BOARD</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-
 @font-face {
-
     font-family: "Cubic 11";
-
     src: url("Cubic_11.ttf");
-
 }
-
 * {
-
     box-sizing: border-box;
-
 }
-
 body {
-
     margin: 0;
-
     padding: 25px 15px;
-
     background: #BDB3B8;
-
     color: #43454A;
-
     font-family: "Cubic 11", monospace;
-
 }
-
 .container {
-
     max-width: 760px;
-
     margin: auto;
-
     background: #F2E4E8;
-
     border: 2px solid #43454A;
-
     box-shadow: 7px 7px 0 #8E747E;
-
 }
-
 .topbar {
-
     background: #43454A;
-
     color: #F2E4E8;
-
     padding: 13px 17px;
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
     gap: 10px;
-
     font-size: 13px;
-
 }
-
 .topbar a {
-
     color: #F2E4E8;
-
     text-decoration: none;
-
 }
-
 .header {
-
     padding: 28px 20px;
-
     text-align: center;
-
     border-bottom: 1px dashed #D98EAA;
-
 }
-
 .header h1 {
-
     margin: 0;
-
     font-size: 30px;
-
     letter-spacing: 3px;
-
 }
-
 .header p {
-
     font-size: 12px;
-
     color: #8E747E;
-
 }
-
 .navigation {
-
     display: flex;
-
     justify-content: center;
-
     flex-wrap: wrap;
-
     gap: 10px;
-
     padding: 15px;
-
     border-bottom: 1px dashed #D98EAA;
-
 }
-
 .navigation a {
-
     color: #43454A;
-
     text-decoration: none;
-
     border: 1px solid #D98EAA;
-
     padding: 8px 13px;
-
     font-size: 12px;
-
     background: #FBF3EE;
-
 }
-
 .navigation a:hover {
-
     background: #E3ADBF;
-
 }
-
 .section {
-
     padding: 20px;
-
 }
-
 .section-title {
-
     font-size: 15px;
-
     margin-bottom: 15px;
-
     color: #A66F83;
-
 }
-
 .profile-box {
-
     display: flex;
-
     align-items: center;
-
     gap: 12px;
-
     margin-bottom: 15px;
-
 }
-
 .avatar {
-
     width: 43px;
-
     height: 43px;
-
     border-radius: 50%;
-
     object-fit: cover;
-
     background: #E3ADBF;
-
     border: 1px solid #D98EAA;
-
 }
-
 textarea {
-
     width: 100%;
-
     min-height: 110px;
-
     resize: vertical;
-
     padding: 13px;
-
     border: 1px solid #D98EAA;
-
     background: #FBF3EE;
-
     color: #43454A;
-
     font-family: inherit;
-
     font-size: 13px;
-
     outline: none;
-
 }
-
 textarea:focus {
-
     border: 2px solid #D98EAA;
-
 }
-
 .post-footer {
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
     gap: 10px;
-
     margin-top: 12px;
-
     font-size: 11px;
-
 }
-
 button {
-
     cursor: pointer;
-
     border: 1px solid #43454A;
-
     background: #43454A;
-
     color: #F2E4E8;
-
     padding: 10px 18px;
-
     font-family: inherit;
-
     font-size: 12px;
-
 }
-
 button:hover {
-
     background: #8E747E;
-
 }
-
 button:disabled {
-
     opacity: 0.5;
-
     cursor: not-allowed;
-
 }
-
 .divider {
-
     border: 0;
-
     border-top: 1px dashed #D98EAA;
-
     margin: 0;
-
 }
-
 .post {
-
     padding: 18px 0;
-
     border-bottom: 1px dashed #D98EAA;
-
 }
-
 .post-head {
-
     display: flex;
-
     align-items: center;
-
     gap: 10px;
-
 }
-
 .post-name {
-
     font-size: 13px;
-
 }
-
 .post-time {
-
     font-size: 10px;
-
     color: #8E747E;
-
     margin-top: 5px;
-
 }
-
 .post-content {
-
     white-space: pre-wrap;
-
     overflow-wrap: anywhere;
-
     line-height: 1.8;
-
     font-size: 13px;
-
     margin: 15px 0;
-
 }
-
 .post-actions {
-
     display: flex;
-
     align-items: center;
-
+    flex-wrap: wrap;
     gap: 12px;
-
     margin-top: 12px;
-
 }
-
 .like-btn {
-
     background: transparent;
-
     color: #A66F83;
-
     border: 1px solid #D98EAA;
-
     padding: 6px 12px;
-
     font-size: 13px;
-
 }
-
 .like-btn:hover {
-
     background: #E3ADBF;
-
     color: #43454A;
-
 }
-
 .like-btn.liked {
-
     background: #E3ADBF;
-
     color: #A64F70;
-
     border-color: #A66F83;
-
 }
-
 .like-count {
-
     font-size: 11px;
-
     color: #8E747E;
-
 }
-
 .delete-btn {
-
     background: transparent;
-
     color: #A66F83;
-
     border: 1px solid #D98EAA;
-
     padding: 5px 10px;
-
     font-size: 10px;
-
 }
-
-.status {
-
-    text-align: center;
-
-    color: #8E747E;
-
+.comment-toggle {
+    background: transparent;
+    color: #A66F83;
+    border: 1px solid #D98EAA;
+    padding: 6px 10px;
+    font-size: 10px;
+}
+.comment-toggle:hover {
+    background: #E3ADBF;
+    color: #43454A;
+}
+.comment-area {
+    margin-top: 15px;
+    padding: 14px;
+    background: #FBF3EE;
+    border: 1px dashed #D98EAA;
+}
+.comment-item {
+    display: flex;
+    gap: 9px;
+    padding: 12px 0;
+    border-bottom: 1px dashed #E3ADBF;
+}
+.comment-avatar {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #E3ADBF;
+    border: 1px solid #D98EAA;
+}
+.comment-body {
+    min-width: 0;
+    flex: 1;
+}
+.comment-name {
     font-size: 11px;
-
-    padding: 15px;
-
 }
-
-.footer {
-
-    background: #43454A;
-
-    color: #F2E4E8;
-
-    text-align: center;
-
-    padding: 13px;
-
+.comment-time {
+    font-size: 9px;
+    color: #8E747E;
+    margin-top: 4px;
+}
+.comment-content {
+    font-size: 11px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 7px;
+}
+.comment-delete {
+    background: transparent;
+    color: #A66F83;
+    border: none;
+    padding: 4px;
+    font-size: 9px;
+    margin-top: 5px;
+}
+.comment-form {
+    margin-top: 14px;
+}
+.comment-input {
+    width: 100%;
+    min-height: 65px;
+    resize: vertical;
+    padding: 10px;
+    border: 1px solid #D98EAA;
+    background: #F2E4E8;
+    color: #43454A;
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+}
+.comment-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 9px;
+    color: #8E747E;
+}
+.comment-send {
+    padding: 7px 12px;
     font-size: 10px;
-
 }
-
+.status {
+    text-align: center;
+    color: #8E747E;
+    font-size: 11px;
+    padding: 15px;
+}
+.footer {
+    background: #43454A;
+    color: #F2E4E8;
+    text-align: center;
+    padding: 13px;
+    font-size: 10px;
+}
 [hidden] {
-
     display: none !important;
-
 }
-
 @media(max-width: 480px) {
-
     body {
-
         padding: 12px 9px;
-
     }
-
     .header h1 {
-
         font-size: 24px;
-
     }
-
     .section {
-
         padding: 15px;
-
     }
-
     .topbar {
-
         font-size: 11px;
-
     }
-
 }
-
 </style>
-
 </head>
-
 <body>
-
 <div class="container">
-
-    <div class="topbar">
-
-        <span>♡ LOVE.EXE</span>
-
-        <a href="index.html">RETURN HOME ↗</a>
-
-    </div>
-
-    <header class="header">
-
-        <h1>MESSAGE BOARD</h1>
-
-        <p>ANONYMOUS CONNECTION SYSTEM</p>
-
-        <p>Leave a little message. Maybe someone will find you.</p>
-
-    </header>
-
-    <nav class="navigation">
-
-        <a href="index.html">HOME</a>
-
-        <a href="profile.html">MY PROFILE</a>
-
-        <a href="board.html">MESSAGE BOARD</a>
-
-    </nav>
-
-    <section class="section">
-
-        <div class="section-title">✦ WRITE A MESSAGE</div>
-
-        <div class="profile-box">
-
-            <img id="myAvatar" class="avatar" hidden>
-
-            <span id="myName">LOADING...</span>
-
-        </div>
-
-        <textarea
-
-            id="postContent"
-
-            maxlength="500"
-
-            placeholder="Write something here...">
-
-        </textarea>
-
-        <div class="post-footer">
-
-            <span id="charCount">0 / 500</span>
-
-            <button id="sendButton" onclick="sendPost()">POST ♡</button>
-
-        </div>
-
-        <p id="messageStatus" class="status"></p>
-
-    </section>
-
-    <hr class="divider">
-
-    <section class="section">
-
-        <div class="section-title">✦ COMMUNITY TIMELINE</div>
-
-        <div id="postList">
-
-            <p class="status">CONNECTING...</p>
-
-        </div>
-
-    </section>
-
-    <footer class="footer">
-
-        LOVE.EXE — EVERY HEART HAS A MESSAGE.
-
-    </footer>
-
+<div class="topbar">
+    <span>♡ LOVE.EXE</span>
+    <a href="index.html">RETURN HOME ↗</a>
 </div>
-
+<header class="header">
+    <h1>MESSAGE BOARD</h1>
+    <p>ANONYMOUS CONNECTION SYSTEM</p>
+    <p>Leave a little message. Maybe someone will find you.</p>
+</header>
+<nav class="navigation">
+    <a href="index.html">HOME</a>
+    <a href="profile.html">MY PROFILE</a>
+    <a href="board.html">MESSAGE BOARD</a>
+</nav>
+<section class="section">
+    <div class="section-title">✦ WRITE A MESSAGE</div>
+    <div class="profile-box">
+        <img id="myAvatar" class="avatar" hidden>
+        <span id="myName">LOADING...</span>
+    </div>
+    <textarea
+        id="postContent"
+        maxlength="500"
+        placeholder="Write something here..."></textarea>
+    <div class="post-footer">
+        <span id="charCount">0 / 500</span>
+        <button id="sendButton" onclick="sendPost()">POST ♡</button>
+    </div>
+    <p id="messageStatus" class="status"></p>
+</section>
+<hr class="divider">
+<section class="section">
+    <div class="section-title">✦ COMMUNITY TIMELINE</div>
+    <div id="postList">
+        <p class="status">CONNECTING...</p>
+    </div>
+</section>
+<footer class="footer">
+    LOVE.EXE — EVERY HEART HAS A MESSAGE.
+</footer>
+</div>
 <script>
-
 const SUPABASE_URL = "https://wgjgvakauqlyctxasaxl.supabase.co";
-const SUPABASE_KEY = "sb_publishable_wfVM6jOBRCcXIrcIY1QFkw_mxVrtcMX";
+const SUPABASE_KEY = "sb_publishable_wfVM6jOBRCcXIY1QFkw_mxVrtcMX";
 const db = window.supabase.createClient(
-
     SUPABASE_URL,
-
     SUPABASE_KEY
-
 );
-
 let currentUser = null;
-
 let myProfile = null;
-
 const contentInput = document.getElementById("postContent");
-
 contentInput.addEventListener("input", () => {
-
     document.getElementById("charCount").textContent =
-
         contentInput.value.length + " / 500";
-
 });
-
 async function initialize() {
-
     const { data: sessionData, error: sessionError } =
-
         await db.auth.getSession();
-
     if (sessionError) {
-
         showError("ACCOUNT CONNECTION FAILED: " + sessionError.message);
-
         return;
-
     }
-
     if (sessionData.session) {
-
         currentUser = sessionData.session.user;
-
     } else {
-
         const { data, error } = await db.auth.signInAnonymously();
-
         if (error) {
-
             showError("ACCOUNT CONNECTION FAILED: " + error.message);
-
             return;
-
         }
-
         currentUser = data.user;
-
     }
-
     await loadProfile();
-
     await loadPosts();
-
 }
-
 async function loadProfile() {
-
     const { data, error } = await db
-
         .from("profiles")
-
         .select("*")
-
         .eq("id", currentUser.id)
-
         .maybeSingle();
-
     if (error) {
-
         showError("PROFILE ERROR: " + error.message);
-
         return;
-
     }
-
     myProfile = data;
-
     document.getElementById("myName").textContent =
-
         myProfile?.display_name || "New Heart";
-
     if (myProfile?.avatar_url) {
-
         const avatar = document.getElementById("myAvatar");
-
         avatar.src = myProfile.avatar_url;
-
         avatar.hidden = false;
-
     }
-
 }
-
 async function loadPosts() {
-
     const list = document.getElementById("postList");
-
     list.innerHTML = '<p class="status">LOADING MESSAGES...</p>';
-
     const { data: posts, error } = await db
-
         .from("posts")
-
         .select("*")
-
         .order("created_at", { ascending: false });
-
     if (error) {
-
         list.textContent = "FAILED TO LOAD: " + error.message;
-
         return;
-
     }
-
     if (!posts || posts.length === 0) {
-
         list.innerHTML =
-
             '<p class="status">NO MESSAGES YET. BE THE FIRST ONE ♡</p>';
-
         return;
-
     }
-
     const postIds = posts.map(post => post.id);
-
     const userIds = [...new Set(posts.map(post => post.user_id))];
-
+    const { data: comments, error: commentsError } = await db
+        .from("post_comments")
+        .select("*")
+        .in("post_id", postIds)
+        .order("created_at", { ascending: true });
+    if (commentsError) {
+        list.textContent = "FAILED TO LOAD COMMENTS: " + commentsError.message;
+        return;
+    }
+    comments.forEach(comment => {
+        if (!userIds.includes(comment.user_id)) {
+            userIds.push(comment.user_id);
+        }
+    });
     const { data: profiles, error: profileError } = await db
-
         .from("profiles")
-
         .select("id, display_name, avatar_url")
-
         .in("id", userIds);
-
     if (profileError) {
-
         list.textContent = "FAILED TO LOAD PROFILES: " + profileError.message;
-
         return;
-
     }
-
     const { data: likes, error: likesError } = await db
-
         .from("post_likes")
-
         .select("post_id, user_id")
-
         .in("post_id", postIds);
-
     if (likesError) {
-
         list.textContent = "FAILED TO LOAD LIKES: " + likesError.message;
-
         return;
-
     }
-
     const profileMap = {};
-
     profiles.forEach(profile => {
-
         profileMap[profile.id] = profile;
-
     });
-
     const likeMap = {};
-
     likes.forEach(like => {
-
         if (!likeMap[like.post_id]) {
-
             likeMap[like.post_id] = [];
-
         }
-
         likeMap[like.post_id].push(like.user_id);
-
     });
-
+    const commentMap = {};
+    comments.forEach(comment => {
+        if (!commentMap[comment.post_id]) {
+            commentMap[comment.post_id] = [];
+        }
+        commentMap[comment.post_id].push(comment);
+    });
     list.replaceChildren();
-
     posts.forEach(post => {
-
         const profile = profileMap[post.user_id] || {};
-
         const postLikes = likeMap[post.id] || [];
-
+        const postComments = commentMap[post.id] || [];
         const alreadyLiked = postLikes.includes(currentUser.id);
-
         const article = document.createElement("article");
-
         article.className = "post";
-
         const head = document.createElement("div");
-
         head.className = "post-head";
-
         const avatar = document.createElement("img");
-
         avatar.className = "avatar";
-
         avatar.src = profile.avatar_url || "";
-
         avatar.alt = "";
-
         if (!profile.avatar_url) {
-
             avatar.hidden = true;
-
         }
-
         const identity = document.createElement("div");
-
         const name = document.createElement("div");
-
         name.className = "post-name";
-
         name.textContent = profile.display_name || "Anonymous Heart";
-
         const time = document.createElement("div");
-
         time.className = "post-time";
-
         time.textContent = new Date(post.created_at).toLocaleString();
-
         identity.append(name, time);
-
         head.append(avatar, identity);
-
         const content = document.createElement("div");
-
         content.className = "post-content";
-
         content.textContent = post.content;
-
         article.append(head, content);
-
         const actions = document.createElement("div");
-
         actions.className = "post-actions";
-
         const likeButton = document.createElement("button");
-
         likeButton.className = "like-btn";
-
         if (alreadyLiked) {
-
             likeButton.classList.add("liked");
-
         }
-
         likeButton.textContent = alreadyLiked ? "♥" : "♡";
-
         likeButton.addEventListener("click", () => {
-
             toggleLike(post.id, alreadyLiked, likeButton);
-
         });
-
         const likeCount = document.createElement("span");
-
         likeCount.className = "like-count";
-
         likeCount.textContent = postLikes.length + " HEARTS";
-
-        actions.append(likeButton, likeCount);
-
+        const commentToggle = document.createElement("button");
+        commentToggle.className = "comment-toggle";
+        commentToggle.textContent =
+            "VIEW COMMENTS (" + postComments.length + ")";
+        actions.append(likeButton, likeCount, commentToggle);
         article.append(actions);
-
-        if (post.user_id === currentUser.id) {
-
-            const deleteButton = document.createElement("button");
-
-            deleteButton.className = "delete-btn";
-
-            deleteButton.textContent = "DELETE";
-
-            deleteButton.addEventListener("click", () => {
-
-                deletePost(post.id);
-
-            });
-
-            article.append(deleteButton);
-
-        }
-
-        list.append(article);
-
-    });
-
-}
-
-async function toggleLike(postId, alreadyLiked, button) {
-
-    button.disabled = true;
-
-    if (alreadyLiked) {
-
-        const { error } = await db
-
-            .from("post_likes")
-
-            .delete()
-
-            .eq("post_id", postId)
-
-            .eq("user_id", currentUser.id);
-
-        if (error) {
-
-            alert("UNLIKE FAILED: " + error.message);
-
-            button.disabled = false;
-
-            return;
-
-        }
-
-    } else {
-
-        const { error } = await db
-
-            .from("post_likes")
-
-            .insert({
-
-                post_id: postId,
-
-                user_id: currentUser.id
-
-            });
-
-        if (error) {
-
-            alert("LIKE FAILED: " + error.message);
-
-            button.disabled = false;
-
-            return;
-
-        }
-
-    }
-
-    await loadPosts();
-
-}
-
-async function sendPost() {
-
-    const content = contentInput.value.trim();
-
-    const button = document.getElementById("sendButton");
-
-    const status = document.getElementById("messageStatus");
-
-    if (!content) {
-
-        status.textContent = "PLEASE WRITE SOMETHING FIRST.";
-
-        return;
-
-    }
-
-    button.disabled = true;
-
-    status.textContent = "SENDING...";
-
-    const { error } = await db
-
-        .from("posts")
-
-        .insert({
-
-            user_id: currentUser.id,
-
-            content: content
-
+        const commentArea = document.createElement("div");
+        commentArea.className = "comment-area";
+        commentArea.hidden = true;
+        const commentList = document.createElement("div");
+        commentList.className = "comment-list";
+        renderComments(
+            commentList,
+            postComments,
+            profileMap,
+            post.id
+        );
+        const commentForm = document.createElement("div");
+        commentForm.className = "comment-form";
+        const commentInput = document.createElement("textarea");
+        commentInput.className = "comment-input";
+        commentInput.maxLength = 500;
+        commentInput.placeholder = "Write a comment...";
+        const commentFooter = document.createElement("div");
+        commentFooter.className = "comment-footer";
+        const commentCount = document.createElement("span");
+        commentCount.textContent = "0 / 500";
+        commentInput.addEventListener("input", () => {
+            commentCount.textContent =
+                commentInput.value.length + " / 500";
         });
-
-    button.disabled = false;
-
-    if (error) {
-
-        status.textContent = "FAILED: " + error.message;
-
-        return;
-
-    }
-
-    contentInput.value = "";
-
-    document.getElementById("charCount").textContent = "0 / 500";
-
-    status.textContent = "MESSAGE SENT ♡";
-
-    await loadPosts();
-
+        const commentSend = document.createElement("button");
+        commentSend.className = "comment-send";
+        commentSend.textContent = "SEND ♡";
+        commentSend.addEventListener("click", () => {
+            sendComment(post.id, commentInput, commentSend);
+        });
+        commentFooter.append(commentCount, commentSend);
+        commentForm.append(commentInput, commentFooter);
+        commentArea.append(commentList, commentForm);
+        article.append(commentArea);
+        commentToggle.addEventListener("click", () => {
+            commentArea.hidden = !commentArea.hidden;
+            commentToggle.textContent = commentArea.hidden
+                ? "VIEW COMMENTS (" + postComments.length + ")"
+                : "HIDE COMMENTS";
+        });
+        if (post.user_id === currentUser.id) {
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "delete-btn";
+            deleteButton.textContent = "DELETE";
+            deleteButton.addEventListener("click", () => {
+                deletePost(post.id);
+            });
+            article.append(deleteButton);
+        }
+        list.append(article);
+    });
 }
-
-async function deletePost(postId) {
-
-    if (!confirm("DELETE THIS MESSAGE?")) return;
-
+function renderComments(container, comments, profileMap, postId) {
+    container.replaceChildren();
+    if (!comments || comments.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "status";
+        empty.textContent = "NO COMMENTS YET. SAY HELLO ♡";
+        container.append(empty);
+        return;
+    }
+    comments.forEach(comment => {
+        const profile = profileMap[comment.user_id] || {};
+        const item = document.createElement("div");
+        item.className = "comment-item";
+        const avatar = document.createElement("img");
+        avatar.className = "comment-avatar";
+        avatar.alt = "";
+        if (profile.avatar_url) {
+            avatar.src = profile.avatar_url;
+        } else {
+            avatar.hidden = true;
+        }
+        const body = document.createElement("div");
+        body.className = "comment-body";
+        const name = document.createElement("div");
+        name.className = "comment-name";
+        name.textContent = profile.display_name || "Anonymous Heart";
+        const time = document.createElement("div");
+        time.className = "comment-time";
+        time.textContent = new Date(comment.created_at).toLocaleString();
+        const content = document.createElement("div");
+        content.className = "comment-content";
+        content.textContent = comment.content;
+        body.append(name, time, content);
+        if (comment.user_id === currentUser.id) {
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "comment-delete";
+            deleteButton.textContent = "DELETE";
+            deleteButton.addEventListener("click", () => {
+                deleteComment(comment.id, postId);
+            });
+            body.append(deleteButton);
+        }
+        item.append(avatar, body);
+        container.append(item);
+    });
+}
+async function toggleLike(postId, alreadyLiked, button) {
+    button.disabled = true;
+    if (alreadyLiked) {
+        const { error } = await db
+            .from("post_likes")
+            .delete()
+            .eq("post_id", postId)
+            .eq("user_id", currentUser.id);
+        if (error) {
+            alert("UNLIKE FAILED: " + error.message);
+            button.disabled = false;
+            return;
+        }
+    } else {
+        const { error } = await db
+            .from("post_likes")
+            .insert({
+                post_id: postId,
+                user_id: currentUser.id
+            });
+        if (error) {
+            alert("LIKE FAILED: " + error.message);
+            button.disabled = false;
+            return;
+        }
+    }
+    await loadPosts();
+}
+async function sendPost() {
+    const content = contentInput.value.trim();
+    const button = document.getElementById("sendButton");
+    const status = document.getElementById("messageStatus");
+    if (!content) {
+        status.textContent = "PLEASE WRITE SOMETHING FIRST.";
+        return;
+    }
+    button.disabled = true;
+    status.textContent = "SENDING...";
     const { error } = await db
-
         .from("posts")
-
-        .delete()
-
-        .eq("id", postId)
-
-        .eq("user_id", currentUser.id);
-
+        .insert({
+            user_id: currentUser.id,
+            content: content
+        });
+    button.disabled = false;
     if (error) {
-
-        alert("DELETE FAILED: " + error.message);
-
+        status.textContent = "FAILED: " + error.message;
         return;
-
     }
-
+    contentInput.value = "";
+    document.getElementById("charCount").textContent = "0 / 500";
+    status.textContent = "MESSAGE SENT ♡";
     await loadPosts();
-
 }
-
+async function sendComment(postId, input, button) {
+    const content = input.value.trim();
+    if (!content) {
+        alert("PLEASE WRITE A COMMENT FIRST.");
+        return;
+    }
+    button.disabled = true;
+    const { error } = await db
+        .from("post_comments")
+        .insert({
+            post_id: postId,
+            user_id: currentUser.id,
+            content: content
+        });
+    button.disabled = false;
+    if (error) {
+        alert("COMMENT FAILED: " + error.message);
+        return;
+    }
+    await loadPosts();
+    const postElements = document.querySelectorAll(".post");
+    postElements.forEach(article => {
+        const toggle = article.querySelector(".comment-toggle");
+        if (toggle && toggle.textContent.includes("VIEW COMMENTS")) {
+            // 不需要在此處額外操作。
+        }
+    });
+}
+async function deleteComment(commentId, postId) {
+    if (!confirm("DELETE THIS COMMENT?")) return;
+    const { error } = await db
+        .from("post_comments")
+        .delete()
+        .eq("id", commentId)
+        .eq("user_id", currentUser.id);
+    if (error) {
+        alert("DELETE COMMENT FAILED: " + error.message);
+        return;
+    }
+    await loadPosts();
+}
+async function deletePost(postId) {
+    if (!confirm("DELETE THIS MESSAGE?")) return;
+    const { error } = await db
+        .from("posts")
+        .delete()
+        .eq("id", postId)
+        .eq("user_id", currentUser.id);
+    if (error) {
+        alert("DELETE FAILED: " + error.message);
+        return;
+    }
+    await loadPosts();
+}
 function showError(message) {
-
     document.getElementById("messageStatus").textContent = message;
-
     document.getElementById("postList").textContent = message;
-
 }
-
 initialize();
-
 </script>
-
 </body>
-
 </html>
