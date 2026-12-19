@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE.EXE — PROFILE</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+@font-face {
+    font-family: "Cubic 11";
+    src: url("./Cubic_11.ttf") format("truetype");
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    background: #BDB3B8;
+    color: #43454A;
+    font-family: "Cubic 11", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.browser {
+    width: 100%;
+    max-width: 600px;
+    background: #F2E4E8;
+    border: 2px solid #43454A;
+    box-shadow: 5px 5px 0 #8E747E;
+}
+.browser-top {
+    background: #E3ADBF;
+    padding: 10px 14px;
+    border-bottom: 2px solid #43454A;
+    font-size: 13px;
+}
+.address {
+    margin: 10px;
+    padding: 7px 10px;
+    background: #FBF3EE;
+    border: 1px solid #8E747E;
+    font-size: 11px;
+}
+.content {
+    padding: 25px;
+    text-align: center;
+}
+h1 {
+    color: #D98EAA;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+.subtitle {
+    font-size: 11px;
+    color: #8E747E;
+    margin-bottom: 25px;
+}
+.avatar-area {
+    margin: 20px auto;
+}
+.avatar {
+    width: 120px;
+    height: 120px;
+    margin: auto;
+    border: 2px solid #43454A;
+    background: #E3ADBF;
+    object-fit: cover;
+    display: block;
+}
+.avatar-placeholder {
+    width: 120px;
+    height: 120px;
+    margin: auto;
+    border: 2px solid #43454A;
+    background: #E3ADBF;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    color: #43454A;
+}
+label {
+    display: block;
+    margin: 18px 0 7px;
+    text-align: left;
+    font-size: 12px;
+}
+input,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #8E747E;
+    background: #FBF3EE;
+    color: #43454A;
+    font-family: "Cubic 11", monospace;
+    font-size: 12px;
+    outline: none;
+}
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.8;
+}
+input:focus,
+textarea:focus {
+    border-color: #D98EAA;
+}
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background: #E3ADBF;
+    color: #43454A;
+    border: 2px solid #43454A;
+    box-shadow: 3px 3px 0 #8E747E;
+    font-family: "Cubic 11", monospace;
+    font-size: 12px;
+    cursor: pointer;
+}
+button:hover {
+    background: #D98EAA;
+}
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+.upload-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 14px;
+    border: 1px solid #43454A;
+    background: #FBF3EE;
+    font-size: 11px;
+    cursor: pointer;
+}
+#avatar-file {
+    display: none;
+}
+.status {
+    min-height: 30px;
+    margin-top: 18px;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #8E747E;
+    overflow-wrap: anywhere;
+}
+.user-id {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px dashed #8E747E;
+    font-size: 9px;
+    color: #8E747E;
+    overflow-wrap: anywhere;
+}
+.footer {
+    padding: 12px;
+    border-top: 1px dashed #8E747E;
+    text-align: center;
+    font-size: 10px;
+    color: #8E747E;
+}
+.back-link {
+    display: block;
+    margin-top: 18px;
+    color: #8E747E;
+    font-size: 11px;
+    text-decoration: none;
+}
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+        align-items: flex-start;
+    }
+    .browser {
+        margin-top: 10px;
+    }
+    .content {
+        padding: 22px 15px;
+    }
+    h1 {
+        font-size: 23px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="browser">
+    <div class="browser-top">
+        ♡ LOVE.EXE — USER PROFILE
+    </div>
+    <div class="address">
+        https://love.exe/profile
+    </div>
+    <div class="content">
+        <h1>MY PROFILE</h1>
+        <div class="subtitle">
+            CREATE YOUR OWN LITTLE IDENTITY.
+        </div>
+        <div class="avatar-area">
+            <div id="avatar-placeholder" class="avatar-placeholder">♡</div>
+            <img id="avatar-preview" class="avatar"
+                 alt="User avatar" hidden>
+            <label for="avatar-file" class="upload-button">
+                CHANGE AVATAR +
+            </label>
+            <input
+                type="file"
+                id="avatar-file"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+            >
+        </div>
+        <label for="display-name">DISPLAY NAME</label>
+        <input
+            id="display-name"
+            type="text"
+            maxlength="30"
+            placeholder="Enter your nickname..."
+        >
+        <label for="bio">ABOUT ME</label>
+        <textarea
+            id="bio"
+            maxlength="300"
+            placeholder="Write something about yourself..."
+        ></textarea>
+        <button id="save-button" type="button">
+            SAVE PROFILE ♡
+        </button>
+        <div id="status" class="status">
+            CONNECTING TO LOVE.EXE...
+        </div>
+        <div class="user-id">
+            YOUR USER ID<br>
+            <span id="user-id">LOADING...</span>
+        </div>
+        <a href="./index.html" class="back-link">
+            ← BACK TO HOME
+        </a>
+    </div>
+    <div class="footer">
+        LOVE.EXE © ALL HEARTS RESERVED.
+    </div>
+</div>
+<script>
+const SUPABASE_URL = "https://wgjgvakauqlyctxasaxl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wfVM6jOBRCcXIrcIY1QFkw_mxVrtcMX";
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+let currentUser = null;
+let currentProfile = null;
+let selectedAvatar = null;
+const statusBox = document.getElementById("status");
+const saveButton = document.getElementById("save-button");
+const avatarInput = document.getElementById("avatar-file");
+function showStatus(message, error = false) {
+    statusBox.textContent = message;
+    statusBox.style.color = error ? "#B34F68" : "#8E747E";
+}
+function showAvatar(url) {
+    const preview = document.getElementById("avatar-preview");
+    const placeholder = document.getElementById("avatar-placeholder");
+    if (url) {
+        preview.src = url;
+        preview.hidden = false;
+        placeholder.hidden = true;
+    } else {
+        preview.hidden = true;
+        preview.removeAttribute("src");
+        placeholder.hidden = false;
+    }
+}
+async function initialize() {
+    try {
+        showStatus("CONNECTING...");
+        let { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData.session) {
+            const { data, error } =
+                await supabaseClient.auth.signInAnonymously();
+            if (error) throw error;
+            currentUser = data.user;
+        } else {
+            currentUser = sessionData.session.user;
+        }
+        document.getElementById("user-id").textContent =
+            currentUser.id;
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("*")
+                .eq("id", currentUser.id)
+                .maybeSingle();
+        if (profileError) throw profileError;
+        if (profile) {
+            currentProfile = profile;
+            document.getElementById("display-name").value =
+                profile.display_name || "";
+            document.getElementById("bio").value =
+                profile.bio || "";
+            showAvatar(profile.avatar_url);
+        } else {
+            const { data: newProfile, error: insertError } =
+                await supabaseClient
+                    .from("profiles")
+                    .insert({
+                        id: currentUser.id,
+                        display_name: "New Heart",
+                        bio: ""
+                    })
+                    .select()
+                    .single();
+            if (insertError) throw insertError;
+            currentProfile = newProfile;
+            document.getElementById("display-name").value =
+                newProfile.display_name;
+            showAvatar(null);
+        }
+        showStatus("CONNECTED ♡ YOUR PROFILE IS READY.");
+    } catch (error) {
+        console.error(error);
+        showStatus("CONNECTION ERROR: " + error.message, true);
+    }
+}
+avatarInput.addEventListener("change", function(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const allowedTypes = [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "image/gif"
+    ];
+    if (!allowedTypes.includes(file.type)) {
+        showStatus("PLEASE SELECT PNG, JPG, WEBP OR GIF.", true);
+        avatarInput.value = "";
+        return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+        showStatus("IMAGE MUST BE SMALLER THAN 2 MB.", true);
+        avatarInput.value = "";
+        return;
+    }
+    selectedAvatar = file;
+    const localURL = URL.createObjectURL(file);
+    showAvatar(localURL);
+    showStatus("NEW AVATAR SELECTED. REMEMBER TO SAVE!");
+});
+saveButton.addEventListener("click", async function() {
+    if (!currentUser) {
+        showStatus("PLEASE WAIT FOR CONNECTION.", true);
+        return;
+    }
+    const displayName =
+        document.getElementById("display-name").value.trim();
+    const bio =
+        document.getElementById("bio").value.trim();
+    if (!displayName) {
+        showStatus("PLEASE ENTER A DISPLAY NAME.", true);
+        return;
+    }
+    saveButton.disabled = true;
+    showStatus("SAVING YOUR PROFILE...");
+    try {
+        let avatarURL = currentProfile?.avatar_url || null;
+        if (selectedAvatar) {
+            const extension =
+                selectedAvatar.name.split(".").pop().toLowerCase();
+            const filePath =
+                currentUser.id + "/" + crypto.randomUUID() + "." + extension;
+            const { error: uploadError } =
+                await supabaseClient.storage
+                    .from("avatars")
+                    .upload(filePath, selectedAvatar, {
+                        contentType: selectedAvatar.type,
+                        upsert: false
+                    });
+            if (uploadError) throw uploadError;
+            const { data: publicData } =
+                supabaseClient.storage
+                    .from("avatars")
+                    .getPublicUrl(filePath);
+            avatarURL = publicData.publicUrl;
+        }
+        const { data: updatedProfile, error: updateError } =
+            await supabaseClient
+                .from("profiles")
+                .update({
+                    display_name: displayName,
+                    bio: bio,
+                    avatar_url: avatarURL,
+                    updated_at: new Date().toISOString()
+                })
+                .eq("id", currentUser.id)
+                .select()
+                .single();
+        if (updateError) throw updateError;
+        currentProfile = updatedProfile;
+        selectedAvatar = null;
+        avatarInput.value = "";
+        showAvatar(avatarURL);
+        showStatus("PROFILE SAVED SUCCESSFULLY! ♡");
+    } catch (error) {
+        console.error(error);
+        showStatus("SAVE FAILED: " + error.message, true);
+    } finally {
+        saveButton.disabled = false;
+    }
+});
+initialize();
+</script>
+</body>
+</html>
