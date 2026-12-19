@@ -330,6 +330,58 @@ button:disabled {
 
 }
 
+.post-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 12px;
+
+}
+
+.like-btn {
+
+    background: transparent;
+
+    color: #A66F83;
+
+    border: 1px solid #D98EAA;
+
+    padding: 6px 12px;
+
+    font-size: 13px;
+
+}
+
+.like-btn:hover {
+
+    background: #E3ADBF;
+
+    color: #43454A;
+
+}
+
+.like-btn.liked {
+
+    background: #E3ADBF;
+
+    color: #A64F70;
+
+    border-color: #A66F83;
+
+}
+
+.like-count {
+
+    font-size: 11px;
+
+    color: #8E747E;
+
+}
+
 .delete-btn {
 
     background: transparent;
@@ -500,7 +552,7 @@ button:disabled {
 
 const SUPABASE_URL = "https://wgjgvakauqlyctxasaxl.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_wfVM6jOBRCcXIrcIY1QFkw_mxVrtcMX";
+const SUPABASE_KEY = "sb_publishable_wfVM6jOBRCcXIY1QFkw_mxVrtcMX";
 
 const db = window.supabase.createClient(
 
@@ -526,7 +578,17 @@ contentInput.addEventListener("input", () => {
 
 async function initialize() {
 
-    const { data: sessionData } = await db.auth.getSession();
+    const { data: sessionData, error: sessionError } =
+
+        await db.auth.getSession();
+
+    if (sessionError) {
+
+        showError("ACCOUNT CONNECTION FAILED: " + sessionError.message);
+
+        return;
+
+    }
 
     if (sessionData.session) {
 
@@ -624,6 +686,8 @@ async function loadPosts() {
 
     }
 
+    const postIds = posts.map(post => post.id);
+
     const userIds = [...new Set(posts.map(post => post.user_id))];
 
     const { data: profiles, error: profileError } = await db
@@ -642,6 +706,22 @@ async function loadPosts() {
 
     }
 
+    const { data: likes, error: likesError } = await db
+
+        .from("post_likes")
+
+        .select("post_id, user_id")
+
+        .in("post_id", postIds);
+
+    if (likesError) {
+
+        list.textContent = "FAILED TO LOAD LIKES: " + likesError.message;
+
+        return;
+
+    }
+
     const profileMap = {};
 
     profiles.forEach(profile => {
@@ -650,11 +730,29 @@ async function loadPosts() {
 
     });
 
+    const likeMap = {};
+
+    likes.forEach(like => {
+
+        if (!likeMap[like.post_id]) {
+
+            likeMap[like.post_id] = [];
+
+        }
+
+        likeMap[like.post_id].push(like.user_id);
+
+    });
+
     list.replaceChildren();
 
     posts.forEach(post => {
 
         const profile = profileMap[post.user_id] || {};
+
+        const postLikes = likeMap[post.id] || [];
+
+        const alreadyLiked = postLikes.includes(currentUser.id);
 
         const article = document.createElement("article");
 
@@ -704,6 +802,38 @@ async function loadPosts() {
 
         article.append(head, content);
 
+        const actions = document.createElement("div");
+
+        actions.className = "post-actions";
+
+        const likeButton = document.createElement("button");
+
+        likeButton.className = "like-btn";
+
+        if (alreadyLiked) {
+
+            likeButton.classList.add("liked");
+
+        }
+
+        likeButton.textContent = alreadyLiked ? "♥" : "♡";
+
+        likeButton.addEventListener("click", () => {
+
+            toggleLike(post.id, alreadyLiked, likeButton);
+
+        });
+
+        const likeCount = document.createElement("span");
+
+        likeCount.className = "like-count";
+
+        likeCount.textContent = postLikes.length + " HEARTS";
+
+        actions.append(likeButton, likeCount);
+
+        article.append(actions);
+
         if (post.user_id === currentUser.id) {
 
             const deleteButton = document.createElement("button");
@@ -725,6 +855,62 @@ async function loadPosts() {
         list.append(article);
 
     });
+
+}
+
+async function toggleLike(postId, alreadyLiked, button) {
+
+    button.disabled = true;
+
+    if (alreadyLiked) {
+
+        const { error } = await db
+
+            .from("post_likes")
+
+            .delete()
+
+            .eq("post_id", postId)
+
+            .eq("user_id", currentUser.id);
+
+        if (error) {
+
+            alert("UNLIKE FAILED: " + error.message);
+
+            button.disabled = false;
+
+            return;
+
+        }
+
+    } else {
+
+        const { error } = await db
+
+            .from("post_likes")
+
+            .insert({
+
+                post_id: postId,
+
+                user_id: currentUser.id
+
+            });
+
+        if (error) {
+
+            alert("LIKE FAILED: " + error.message);
+
+            button.disabled = false;
+
+            return;
+
+        }
+
+    }
+
+    await loadPosts();
 
 }
 
