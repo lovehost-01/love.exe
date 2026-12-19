@@ -19,7 +19,8 @@ body {
     font-family: "Cubic 11", monospace;
 }
 .container {
-    max-width: 760px;
+    width: 100%;
+    max-width: 680px;
     margin: auto;
     background: #F2E4E8;
     border: 3px solid #43454A;
@@ -47,9 +48,11 @@ body {
     border-bottom: 1px dashed #D98EAA;
 }
 .header h1 {
-    margin: 0;
-    font-size: 30px;
-    letter-spacing: 3px;
+    margin: 25px 0 10px;
+    color: #43454A;
+    font-size: clamp(35px, 9vw, 65px);
+    letter-spacing: 2px;
+    text-shadow: 3px 3px #E3ADBF;
 }
 .header p {
     font-size: 12px;
