@@ -32,10 +32,25 @@ body {
     box-shadow: 7px 7px 0 #8E747E;
 }
 .browser-top {
-    background: #E3ADBF;
-    padding: 10px 14px;
-    border-bottom: 2px solid #43454A;
-    font-size: 13px;
+background: #E3ADBF;
+padding: 10px 14px;
+border-bottom: 2px solid #43454A;
+font-size: 13px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.browser-top a {
+color: #43454A;
+text-decoration: none;
+font-size: 13px;
+margin-left: auto;
+}
+
+.browser-top a:hover {
+color: #8E747E;
+text-decoration: none;
 }
 .address {
     margin: 12px;
@@ -190,7 +205,10 @@ button:disabled {
 <body>
 <div class="browser">
     <div class="browser-top">
-        ♡ LOVE.EXE — USER PROFILE
+
+    <span>♡ LOVE.EXE — USER PROFILE</span>
+
+    <a href="board.html">×</a>
     </div>
     <div class="address">
         https://love.exe/profile
@@ -236,8 +254,8 @@ button:disabled {
             YOUR USER ID<br>
             <span id="user-id">LOADING...</span>
         </div>
-        <a href="./index.html" class="back-link">
-            ← BACK TO HOME
+        <a href="./board.html" class="back-link">
+            ← BACK TO BOARD
         </a>
     </div>
     <div class="footer">
