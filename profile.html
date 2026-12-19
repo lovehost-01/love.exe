@@ -34,20 +34,23 @@ body {
 .browser-top {
 
     background: #E3ADBF;
-
     padding: 10px 14px;
-
     border-bottom: 2px solid #43454A;
-
     font-size: 13px;
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
 }
+    .browser-top .close-btn {
+    color: #43454A;
+    text-decoration: none;
+    font-size: 13px;
+    margin-left: auto;
+    line-height: 1;
+}
+
+.browser-top .close-btn:hover {
+    color: #8E747E;
 }
 .address {
     margin: 12px;
@@ -202,8 +205,12 @@ button:disabled {
 <body>
 <div class="browser">
     <div class="browser-top">
-        ♡ LOVE.EXE — USER PROFILE
-        <a href="borad.html">×</a>
+
+    <span>♡ LOVE.EXE — USER PROFILE</span>
+
+    <a href="board.html" class="close-btn">×</a>
+
+</div>
     </div>
     <div class="address">
         https://love.exe/profile
