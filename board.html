@@ -10,9 +10,7 @@
     font-family: "Cubic 11";
     src: url("Cubic_11.ttf");
 }
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 body {
     margin: 0;
     padding: 25px 15px;
@@ -71,12 +69,8 @@ body {
     font-size: 12px;
     background: #FBF3EE;
 }
-.navigation a:hover {
-    background: #E3ADBF;
-}
-.section {
-    padding: 20px;
-}
+.navigation a:hover { background: #E3ADBF; }
+.section { padding: 20px; }
 .section-title {
     font-size: 15px;
     margin-bottom: 15px;
@@ -108,9 +102,7 @@ textarea {
     font-size: 13px;
     outline: none;
 }
-textarea:focus {
-    border: 2px solid #D98EAA;
-}
+textarea:focus { border: 2px solid #D98EAA; }
 .post-footer {
     display: flex;
     justify-content: space-between;
@@ -128,9 +120,7 @@ button {
     font-family: inherit;
     font-size: 12px;
 }
-button:hover {
-    background: #8E747E;
-}
+button:hover { background: #8E747E; }
 button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
@@ -149,9 +139,7 @@ button:disabled {
     align-items: center;
     gap: 10px;
 }
-.post-name {
-    font-size: 13px;
-}
+.post-name { font-size: 13px; }
 .post-time {
     font-size: 10px;
     color: #8E747E;
@@ -234,9 +222,7 @@ button:disabled {
     min-width: 0;
     flex: 1;
 }
-.comment-name {
-    font-size: 11px;
-}
+.comment-name { font-size: 11px; }
 .comment-time {
     font-size: 9px;
     color: #8E747E;
@@ -257,9 +243,7 @@ button:disabled {
     font-size: 9px;
     margin-top: 5px;
 }
-.comment-form {
-    margin-top: 14px;
-}
+.comment-form { margin-top: 14px; }
 .comment-input {
     width: 100%;
     min-height: 65px;
@@ -298,22 +282,12 @@ button:disabled {
     padding: 13px;
     font-size: 10px;
 }
-[hidden] {
-    display: none !important;
-}
+[hidden] { display: none !important; }
 @media(max-width: 480px) {
-    body {
-        padding: 12px 9px;
-    }
-    .header h1 {
-        font-size: 24px;
-    }
-    .section {
-        padding: 15px;
-    }
-    .topbar {
-        font-size: 11px;
-    }
+    body { padding: 12px 9px; }
+    .header h1 { font-size: 24px; }
+    .section { padding: 15px; }
+    .topbar { font-size: 11px; }
 }
 </style>
 </head>
@@ -339,10 +313,7 @@ button:disabled {
         <img id="myAvatar" class="avatar" hidden>
         <span id="myName">LOADING...</span>
     </div>
-    <textarea
-        id="postContent"
-        maxlength="500"
-        placeholder="Write something here..."></textarea>
+    <textarea id="postContent" maxlength="500" placeholder="Write something here..."></textarea>
     <div class="post-footer">
         <span id="charCount">0 / 500</span>
         <button id="sendButton" onclick="sendPost()">POST ♡</button>
@@ -363,12 +334,13 @@ button:disabled {
 <script>
 const SUPABASE_URL = "https://wgjgvakauqlyctxasaxl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_wfVM6jOBRCcXIrcIY1QFkw_mxVrtcMX";
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let currentUser = null;
 let myProfile = null;
+let realtimeChannel = null;
+let reloadTimer = null;
+let isLoadingPosts = false;
+let pendingReload = false;
 const contentInput = document.getElementById("postContent");
 contentInput.addEventListener("input", () => {
     document.getElementById("charCount").textContent =
@@ -393,6 +365,7 @@ async function initialize() {
     }
     await loadProfile();
     await loadPosts();
+    subscribeToRealtime();
 }
 async function loadProfile() {
     const { data, error } = await db
@@ -413,174 +386,244 @@ async function loadProfile() {
         avatar.hidden = false;
     }
 }
+/* 即時更新訂閱 */
+function subscribeToRealtime() {
+    if (realtimeChannel) {
+        db.removeChannel(realtimeChannel);
+    }
+    realtimeChannel = db
+        .channel("love-exe-board-realtime")
+        .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "posts" },
+            scheduleRealtimeRefresh
+        )
+        .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "post_likes" },
+            scheduleRealtimeRefresh
+        )
+        .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "post_comments" },
+            scheduleRealtimeRefresh
+        )
+        .subscribe((status) => {
+            if (status === "SUBSCRIBED") {
+                console.log("LOVE.EXE REALTIME CONNECTED ♡");
+            } else if (status === "CHANNEL_ERROR") {
+                console.error("LOVE.EXE REALTIME CONNECTION ERROR");
+            } else if (status === "TIMED_OUT") {
+                console.error("LOVE.EXE REALTIME CONNECTION TIMED OUT");
+            }
+        });
+}
+/* 避免短時間大量事件造成重複讀取 */
+function scheduleRealtimeRefresh() {
+    clearTimeout(reloadTimer);
+    reloadTimer = setTimeout(async () => {
+        if (isLoadingPosts) {
+            pendingReload = true;
+            return;
+        }
+        await loadPosts();
+    }, 300);
+}
 async function loadPosts() {
+    if (isLoadingPosts) {
+        pendingReload = true;
+        return;
+    }
+    isLoadingPosts = true;
+    pendingReload = false;
     const list = document.getElementById("postList");
+    /* 記住目前已打開的留言區 */
+    const openPostIds = new Set(
+        [...list.querySelectorAll(".post")]
+            .filter(article => {
+                const area = article.querySelector(".comment-area");
+                return area && !area.hidden;
+            })
+            .map(article => article.dataset.postId)
+    );
     list.innerHTML = '<p class="status">LOADING MESSAGES...</p>';
-    const { data: posts, error } = await db
-        .from("posts")
-        .select("*")
-        .order("created_at", { ascending: false });
-    if (error) {
-        list.textContent = "FAILED TO LOAD: " + error.message;
-        return;
-    }
-    if (!posts || posts.length === 0) {
-        list.innerHTML =
-            '<p class="status">NO MESSAGES YET. BE THE FIRST ONE ♡</p>';
-        return;
-    }
-    const postIds = posts.map(post => post.id);
-    const userIds = [...new Set(posts.map(post => post.user_id))];
-    const { data: comments, error: commentsError } = await db
-        .from("post_comments")
-        .select("*")
-        .in("post_id", postIds)
-        .order("created_at", { ascending: true });
-    if (commentsError) {
-        list.textContent = "FAILED TO LOAD COMMENTS: " + commentsError.message;
-        return;
-    }
-    comments.forEach(comment => {
-        if (!userIds.includes(comment.user_id)) {
-            userIds.push(comment.user_id);
+    try {
+        const { data: posts, error } = await db
+            .from("posts")
+            .select("*")
+            .order("created_at", { ascending: false });
+        if (error) {
+            list.textContent = "FAILED TO LOAD: " + error.message;
+            return;
         }
-    });
-    const { data: profiles, error: profileError } = await db
-        .from("profiles")
-        .select("id, display_name, avatar_url")
-        .in("id", userIds);
-    if (profileError) {
-        list.textContent = "FAILED TO LOAD PROFILES: " + profileError.message;
-        return;
-    }
-    const { data: likes, error: likesError } = await db
-        .from("post_likes")
-        .select("post_id, user_id")
-        .in("post_id", postIds);
-    if (likesError) {
-        list.textContent = "FAILED TO LOAD LIKES: " + likesError.message;
-        return;
-    }
-    const profileMap = {};
-    profiles.forEach(profile => {
-        profileMap[profile.id] = profile;
-    });
-    const likeMap = {};
-    likes.forEach(like => {
-        if (!likeMap[like.post_id]) {
-            likeMap[like.post_id] = [];
+        if (!posts || posts.length === 0) {
+            list.innerHTML =
+                '<p class="status">NO MESSAGES YET. BE THE FIRST ONE ♡</p>';
+            return;
         }
-        likeMap[like.post_id].push(like.user_id);
-    });
-    const commentMap = {};
-    comments.forEach(comment => {
-        if (!commentMap[comment.post_id]) {
-            commentMap[comment.post_id] = [];
+        const postIds = posts.map(post => post.id);
+        const userIds = [...new Set(posts.map(post => post.user_id))];
+        const { data: comments, error: commentsError } = await db
+            .from("post_comments")
+            .select("*")
+            .in("post_id", postIds)
+            .order("created_at", { ascending: true });
+        if (commentsError) {
+            list.textContent = "FAILED TO LOAD COMMENTS: " + commentsError.message;
+            return;
         }
-        commentMap[comment.post_id].push(comment);
-    });
-    list.replaceChildren();
-    posts.forEach(post => {
-        const profile = profileMap[post.user_id] || {};
-        const postLikes = likeMap[post.id] || [];
-        const postComments = commentMap[post.id] || [];
-        const alreadyLiked = postLikes.includes(currentUser.id);
-        const article = document.createElement("article");
-        article.className = "post";
-        const head = document.createElement("div");
-        head.className = "post-head";
-        const avatar = document.createElement("img");
-        avatar.className = "avatar";
-        avatar.src = profile.avatar_url || "";
-        avatar.alt = "";
-        if (!profile.avatar_url) {
-            avatar.hidden = true;
-        }
-        const identity = document.createElement("div");
-        const name = document.createElement("div");
-        name.className = "post-name";
-        name.textContent = profile.display_name || "Anonymous Heart";
-        const time = document.createElement("div");
-        time.className = "post-time";
-        time.textContent = new Date(post.created_at).toLocaleString();
-        identity.append(name, time);
-        head.append(avatar, identity);
-        const content = document.createElement("div");
-        content.className = "post-content";
-        content.textContent = post.content;
-        article.append(head, content);
-        const actions = document.createElement("div");
-        actions.className = "post-actions";
-        const likeButton = document.createElement("button");
-        likeButton.className = "like-btn";
-        if (alreadyLiked) {
-            likeButton.classList.add("liked");
-        }
-        likeButton.textContent = alreadyLiked ? "♥" : "♡";
-        likeButton.addEventListener("click", () => {
-            toggleLike(post.id, alreadyLiked, likeButton);
+        comments.forEach(comment => {
+            if (!userIds.includes(comment.user_id)) {
+                userIds.push(comment.user_id);
+            }
         });
-        const likeCount = document.createElement("span");
-        likeCount.className = "like-count";
-        likeCount.textContent = postLikes.length + " HEARTS";
-        const commentToggle = document.createElement("button");
-        commentToggle.className = "comment-toggle";
-        commentToggle.textContent =
-            "VIEW COMMENTS (" + postComments.length + ")";
-        actions.append(likeButton, likeCount, commentToggle);
-        article.append(actions);
-        const commentArea = document.createElement("div");
-        commentArea.className = "comment-area";
-        commentArea.hidden = true;
-        const commentList = document.createElement("div");
-        commentList.className = "comment-list";
-        renderComments(
-            commentList,
-            postComments,
-            profileMap,
-            post.id
-        );
-        const commentForm = document.createElement("div");
-        commentForm.className = "comment-form";
-        const commentInput = document.createElement("textarea");
-        commentInput.className = "comment-input";
-        commentInput.maxLength = 500;
-        commentInput.placeholder = "Write a comment...";
-        const commentFooter = document.createElement("div");
-        commentFooter.className = "comment-footer";
-        const commentCount = document.createElement("span");
-        commentCount.textContent = "0 / 500";
-        commentInput.addEventListener("input", () => {
-            commentCount.textContent =
-                commentInput.value.length + " / 500";
+        const { data: profiles, error: profileError } = await db
+            .from("profiles")
+            .select("id, display_name, avatar_url")
+            .in("id", userIds);
+        if (profileError) {
+            list.textContent = "FAILED TO LOAD PROFILES: " + profileError.message;
+            return;
+        }
+        const { data: likes, error: likesError } = await db
+            .from("post_likes")
+            .select("post_id, user_id")
+            .in("post_id", postIds);
+        if (likesError) {
+            list.textContent = "FAILED TO LOAD LIKES: " + likesError.message;
+            return;
+        }
+        const profileMap = {};
+        profiles.forEach(profile => {
+            profileMap[profile.id] = profile;
         });
-        const commentSend = document.createElement("button");
-        commentSend.className = "comment-send";
-        commentSend.textContent = "SEND ♡";
-        commentSend.addEventListener("click", () => {
-            sendComment(post.id, commentInput, commentSend);
+        const likeMap = {};
+        likes.forEach(like => {
+            if (!likeMap[like.post_id]) {
+                likeMap[like.post_id] = [];
+            }
+            likeMap[like.post_id].push(like.user_id);
         });
-        commentFooter.append(commentCount, commentSend);
-        commentForm.append(commentInput, commentFooter);
-        commentArea.append(commentList, commentForm);
-        article.append(commentArea);
-        commentToggle.addEventListener("click", () => {
-            commentArea.hidden = !commentArea.hidden;
-            commentToggle.textContent = commentArea.hidden
-                ? "VIEW COMMENTS (" + postComments.length + ")"
-                : "HIDE COMMENTS";
+        const commentMap = {};
+        comments.forEach(comment => {
+            if (!commentMap[comment.post_id]) {
+                commentMap[comment.post_id] = [];
+            }
+            commentMap[comment.post_id].push(comment);
         });
-        if (post.user_id === currentUser.id) {
-            const deleteButton = document.createElement("button");
-            deleteButton.className = "delete-btn";
-            deleteButton.textContent = "DELETE";
-            deleteButton.addEventListener("click", () => {
-                deletePost(post.id);
+        list.replaceChildren();
+        posts.forEach(post => {
+            const profile = profileMap[post.user_id] || {};
+            const postLikes = likeMap[post.id] || [];
+            const postComments = commentMap[post.id] || [];
+            const alreadyLiked = postLikes.includes(currentUser.id);
+            const article = document.createElement("article");
+            article.className = "post";
+            article.dataset.postId = post.id;
+            const head = document.createElement("div");
+            head.className = "post-head";
+            const avatar = document.createElement("img");
+            avatar.className = "avatar";
+            avatar.src = profile.avatar_url || "";
+            avatar.alt = "";
+            if (!profile.avatar_url) {
+                avatar.hidden = true;
+            }
+            const identity = document.createElement("div");
+            const name = document.createElement("div");
+            name.className = "post-name";
+            name.textContent = profile.display_name || "Anonymous Heart";
+            const time = document.createElement("div");
+            time.className = "post-time";
+            time.textContent = new Date(post.created_at).toLocaleString();
+            identity.append(name, time);
+            head.append(avatar, identity);
+            const content = document.createElement("div");
+            content.className = "post-content";
+            content.textContent = post.content;
+            article.append(head, content);
+            const actions = document.createElement("div");
+            actions.className = "post-actions";
+            const likeButton = document.createElement("button");
+            likeButton.className = "like-btn";
+            if (alreadyLiked) {
+                likeButton.classList.add("liked");
+            }
+            likeButton.textContent = alreadyLiked ? "♥" : "♡";
+            likeButton.addEventListener("click", () => {
+                toggleLike(post.id, alreadyLiked, likeButton);
             });
-            article.append(deleteButton);
+            const likeCount = document.createElement("span");
+            likeCount.className = "like-count";
+            likeCount.textContent = postLikes.length + " HEARTS";
+            const commentToggle = document.createElement("button");
+            commentToggle.className = "comment-toggle";
+            commentToggle.textContent =
+                "VIEW COMMENTS (" + postComments.length + ")";
+            actions.append(likeButton, likeCount, commentToggle);
+            article.append(actions);
+            const commentArea = document.createElement("div");
+            commentArea.className = "comment-area";
+            commentArea.hidden = !openPostIds.has(post.id);
+            if (!commentArea.hidden) {
+                commentToggle.textContent = "HIDE COMMENTS";
+            }
+            const commentList = document.createElement("div");
+            commentList.className = "comment-list";
+            renderComments(
+                commentList,
+                postComments,
+                profileMap,
+                post.id
+            );
+            const commentForm = document.createElement("div");
+            commentForm.className = "comment-form";
+            const commentInput = document.createElement("textarea");
+            commentInput.className = "comment-input";
+            commentInput.maxLength = 500;
+            commentInput.placeholder = "Write a comment...";
+            const commentFooter = document.createElement("div");
+            commentFooter.className = "comment-footer";
+            const commentCount = document.createElement("span");
+            commentCount.textContent = "0 / 500";
+            commentInput.addEventListener("input", () => {
+                commentCount.textContent =
+                    commentInput.value.length + " / 500";
+            });
+            const commentSend = document.createElement("button");
+            commentSend.className = "comment-send";
+            commentSend.textContent = "SEND ♡";
+            commentSend.addEventListener("click", () => {
+                sendComment(post.id, commentInput, commentSend);
+            });
+            commentFooter.append(commentCount, commentSend);
+            commentForm.append(commentInput, commentFooter);
+            commentArea.append(commentList, commentForm);
+            article.append(commentArea);
+            commentToggle.addEventListener("click", () => {
+                commentArea.hidden = !commentArea.hidden;
+                commentToggle.textContent = commentArea.hidden
+                    ? "VIEW COMMENTS (" + postComments.length + ")"
+                    : "HIDE COMMENTS";
+            });
+            if (post.user_id === currentUser.id) {
+                const deleteButton = document.createElement("button");
+                deleteButton.className = "delete-btn";
+                deleteButton.textContent = "DELETE";
+                deleteButton.addEventListener("click", () => {
+                    deletePost(post.id);
+                });
+                article.append(deleteButton);
+            }
+            list.append(article);
+        });
+    } finally {
+        isLoadingPosts = false;
+        if (pendingReload) {
+            pendingReload = false;
+            scheduleRealtimeRefresh();
         }
-        list.append(article);
-    });
+    }
 }
 function renderComments(container, comments, profileMap, postId) {
     container.replaceChildren();
@@ -702,13 +745,6 @@ async function sendComment(postId, input, button) {
         return;
     }
     await loadPosts();
-    const postElements = document.querySelectorAll(".post");
-    postElements.forEach(article => {
-        const toggle = article.querySelector(".comment-toggle");
-        if (toggle && toggle.textContent.includes("VIEW COMMENTS")) {
-            // 不需要在此處額外操作。
-        }
-    });
 }
 async function deleteComment(commentId, postId) {
     if (!confirm("DELETE THIS COMMENT?")) return;
